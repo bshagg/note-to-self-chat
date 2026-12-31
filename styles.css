@@ -1,6 +1,7 @@
 
 /* Note to Self Chat (custom plugin). Uses Obsidian variables so it follows the theme. */
-.ntsc-view { padding: 0 !important; overflow: hidden; }
+.ntsc-view { overflow: hidden; }
+html body .ntsc-view:not(#ntsc-specificity) { padding: 0; }
 .ntsc-root {
   --ntsc-color: var(--nts-vault-accent, hsl(var(--accent-h, 254), var(--accent-s, 80%), var(--accent-l, 68%)));
   --ntsc-kb: 0px;
@@ -89,7 +90,7 @@
 .ntsc-reply-cancel { width: 44px; height: 44px; min-width: 44px; }
 
 /* chat list */
-.ntsc-list-view { padding: 0 !important; }
+html body .ntsc-list-view:not(#ntsc-specificity) { padding: 0; }
 .ntsc-list-view .ntsc-list-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 4px; }
 .ntsc-list-view h2 { margin: 0; }
 .ntsc-new-btn { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 22px; }
@@ -115,7 +116,8 @@
 .ntsc-edit-area { width: 100%; min-height: 140px; }
 .ntsc-emoji-input { width: 70px; text-align: center; }
 .ntsc-swatches { display: flex; gap: 8px; }
-.ntsc-swatch { width: 44px; height: 44px; border-radius: 50%; background: var(--ntsc-swatch) !important; border: 2px solid transparent; box-shadow: none; padding: 0; }
+.ntsc-swatch { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; box-shadow: none; padding: 0; }
+html body .ntsc-swatch:not(#ntsc-specificity) { background: var(--ntsc-swatch); }
 .ntsc-swatch.is-selected { border-color: var(--text-normal); box-shadow: 0 0 0 2px var(--background-primary) inset; }
 
 /* Desktop status bar floats over the bottom-right corner; keep Send clear of it. */
@@ -137,11 +139,17 @@ body:not(.is-mobile) .ntsc-composer { padding-bottom: 30px; }
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms ease, filter 120ms ease;
 }
-.ntsc-bubble *, .ntsc-bubble a, .ntsc-bubble img {
-  -webkit-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
+.ntsc-bubble *,
+.ntsc-bubble a,
+.ntsc-bubble img {
   -webkit-tap-highlight-color: transparent;
+}
+html body .ntsc-bubble *:not(#ntsc-specificity),
+html body .ntsc-bubble a:not(#ntsc-specificity),
+html body .ntsc-bubble img:not(#ntsc-specificity) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .ntsc-bubble img, .ntsc-bubble a { -webkit-user-drag: none; }
 .ntsc-bubble.is-pressing { transform: scale(0.97); transform-origin: right center; filter: brightness(0.88); }
@@ -173,7 +181,7 @@ body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] > .vi
   overflow: visible;
 }
 body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions,
-body.is-mobile .workspace-leaf-content[data-type="markdown"] .view-header .view-actions:has(.ntsc-md-action) {
+body.is-mobile .workspace-leaf-content[data-type="markdown"] .view-header .view-actions.ntsc-has-md-action {
   display: flex;
   flex: 0 0 auto;
   flex-wrap: nowrap;
@@ -202,11 +210,14 @@ body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  margin: 0 !important;
   padding: 0;
-  opacity: 1 !important;
-  pointer-events: auto !important;
   transform: none;
+}
+html body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions :is(button, .clickable-icon):not(#ntsc-specificity),
+html body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions :is(button, .clickable-icon):nth-last-child(2):not(#ntsc-specificity) {
+  margin: 0;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Keep the chat's own name readable; shorten the folder breadcrumb first. */
@@ -215,9 +226,11 @@ body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view
   min-width: 0;
 }
 body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent {
-  flex: 0 1000 auto !important;
   min-width: 0;
   overflow: hidden;
+}
+html body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent:not(#ntsc-specificity) {
+  flex: 0 1000 auto;
 }
 body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title {
   flex: 0 1 auto;
@@ -235,8 +248,10 @@ body.is-mobile .ntsc-root .ntsc-composer button.ntsc-icon-btn {
   width: 44px;
   height: 44px;
   min-width: 44px;
-  padding: 0 !important;
   margin: 0;
+}
+html body.is-mobile .ntsc-root .ntsc-composer button.ntsc-icon-btn:not(#ntsc-specificity) {
+  padding: 0;
 }
 body.is-mobile .ntsc-root .ntsc-composer button.ntsc-icon-btn svg {
   flex: 0 0 22px;
@@ -251,17 +266,19 @@ body.has-trailing-rail .mod-root .workspace-tabs.mod-beside-rail .workspace-leaf
 
 /* Responsive layout based on the width and height of each pane. */
 .ntsc-safe-probe {
-  position: absolute !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
   top: 0; left: 0;
-  width: 0 !important; height: 0 !important;
-  box-sizing: content-box !important;
   overflow: hidden;
   padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px))
            max(var(--safe-area-inset-right, 0px), env(safe-area-inset-right, 0px))
            max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px))
            max(var(--safe-area-inset-left, 0px), env(safe-area-inset-left, 0px));
+}
+html body .ntsc-safe-probe:not(#ntsc-specificity) {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  width: 0; height: 0;
+  box-sizing: content-box;
 }
 .ntsc-root { container-type: inline-size; container-name: ntsc-chat; min-height: 0; min-width: 0; }
 body.obsidian-app .ntsc-view .ntsc-root .ntsc-scroll {
@@ -321,16 +338,18 @@ body .ntsc-root button.ntsc-pinned-item { min-height: 44px; max-width: min(240px
 }
 
 /* Chat list */
-body .ntsc-list-view.ntsc-list-positioned {
+.ntsc-list-view.ntsc-list-positioned {
   position: relative;
   box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: auto;
   container-type: inline-size;
   container-name: ntsc-list;
-  padding-left: var(--ntsc-list-left, 0px) !important;
-  padding-right: var(--ntsc-list-right, 0px) !important;
-  padding-bottom: var(--ntsc-list-bottom, 12px) !important;
+}
+html body .ntsc-list-view.ntsc-list-positioned:not(#ntsc-specificity) {
+  padding-left: var(--ntsc-list-left, 0px);
+  padding-right: var(--ntsc-list-right, 0px);
+  padding-bottom: var(--ntsc-list-bottom, 12px);
 }
 .ntsc-list-view .ntsc-list-head { gap: 8px; flex-wrap: wrap; }
 .ntsc-list-view :is(button.ntsc-chat-row, button.ntsc-hit, button.ntsc-new-btn) {
@@ -354,7 +373,7 @@ body .ntsc-list-view.ntsc-list-positioned {
 }
 
 /* Dialogs */
-.modal:has(.ntsc-modal), .modal.ntsc-move-modal {
+.modal.ntsc-has-modal, .modal.ntsc-move-modal {
   box-sizing: border-box;
   width: min(520px, calc(100vw - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)) - 16px));
   max-width: calc(100vw - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)) - 16px);
@@ -362,8 +381,8 @@ body .ntsc-list-view.ntsc-list-positioned {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-body.is-mobile .modal:has(.ntsc-modal) { padding-left: 0; padding-right: 0; }
-body.is-mobile .modal-container:has(.ntsc-modal) {
+body.is-mobile .modal.ntsc-has-modal { padding-left: 0; padding-right: 0; }
+body.is-mobile .modal-container.ntsc-has-modal {
   box-sizing: border-box;
   padding-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   padding-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
@@ -396,7 +415,7 @@ body.is-mobile .ntsc-move-modal {
   .ntsc-modal .setting-item-info { flex-basis: 48px; }
   .ntsc-modal .setting-item-control { flex-basis: 120px; }
   .ntsc-modal .ntsc-swatches { justify-content: flex-start; }
-  .ntsc-modal .setting-item:has(.ntsc-swatches) .setting-item-control { flex-basis: 100%; }
+  .ntsc-modal .setting-item.ntsc-has-swatches .setting-item-control { flex-basis: 100%; }
 }
 
 /* Dashboard only */
@@ -405,17 +424,23 @@ body.is-mobile .ntsc-move-modal {
   box-sizing: border-box;
   min-width: 0;
 }
-body .markdown-preview-view.nts-dashboard :is(.bases-embed),
-body .cm-editor .nts-dashboard :is(.bases-embed),
-body .workspace-leaf-content:has(.markdown-source-view.nts-dashboard) .cm-editor .bases-embed,
-body .markdown-source-view.nts-dashboard .bases-embed,
-body .cm-editor.nts-dashboard .bases-embed {
+.markdown-preview-view.nts-dashboard :is(.bases-embed),
+.cm-editor .nts-dashboard :is(.bases-embed),
+.workspace-leaf-content.ntsc-dashboard-source .cm-editor .bases-embed,
+.markdown-source-view.nts-dashboard .bases-embed,
+.cm-editor.nts-dashboard .bases-embed {
   box-sizing: border-box;
-  width: min(100%, 900px) !important;
-  max-width: 100% !important;
-  margin-inline: auto !important;
-  transform: none !important;
   overflow-wrap: anywhere;
+}
+html body .markdown-preview-view.nts-dashboard :is(.bases-embed):not(#ntsc-specificity),
+html body .cm-editor .nts-dashboard :is(.bases-embed):not(#ntsc-specificity),
+html body .workspace-leaf-content.ntsc-dashboard-source .cm-editor .bases-embed:not(#ntsc-specificity),
+html body .markdown-source-view.nts-dashboard .bases-embed:not(#ntsc-specificity),
+html body .cm-editor.nts-dashboard .bases-embed:not(#ntsc-specificity) {
+  width: min(100%, 900px);
+  max-width: 100%;
+  margin-inline: auto;
+  transform: none;
 }
 .nts-dashboard .bases-embed,
 .workspace-leaf-content .nts-dashboard .bases-embed,
@@ -439,18 +464,18 @@ body .cm-editor.nts-dashboard .bases-embed {
 body.obsidian-app .ntsc-view .ntsc-root.is-short.is-keyboard-open .ntsc-pinned.has-pinned { display: none; }
 
 /* Keep dialog fields compact and scroll only the dialog content. */
-.modal:has(.ntsc-modal) .modal-content.ntsc-modal {
+.modal.ntsc-has-modal .modal-content.ntsc-modal {
   display: block;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
 }
-.modal:has(.ntsc-modal) {
+.modal.ntsc-has-modal {
   max-height: 100%;
   flex-shrink: 0;
 }
-.modal:has(.ntsc-modal) > .modal-header { flex-shrink: 0; }
-body.is-mobile .modal-container:has(.ntsc-move-modal) {
+.modal.ntsc-has-modal > .modal-header { flex-shrink: 0; }
+body.is-mobile .modal-container.ntsc-has-move-modal {
   box-sizing: border-box;
   position: fixed;
   inset: 0;
@@ -491,47 +516,57 @@ body .ntsc-modal .setting-item {
 }
 body .ntsc-modal .setting-item-info { flex: 1 1 70px; min-height: 0; }
 body .ntsc-modal .setting-item-control { flex: 1 1 120px; min-height: 0; height: auto; }
-body .ntsc-modal .setting-item:has(.setting-item-info:not(:empty)) .setting-item-control > input:not(.ntsc-emoji-input) { width: 100%; }
+body .ntsc-modal .setting-item.ntsc-has-info .setting-item-control > input:not(.ntsc-emoji-input) { width: 100%; }
 body .ntsc-modal input { min-height: 44px; }
-.modal:has(.ntsc-modal) { height: auto; }
-.modal:has(.ntsc-modal) .modal-content.ntsc-modal { flex: 0 1 auto; }
+.modal.ntsc-has-modal { height: auto; }
+.modal.ntsc-has-modal .modal-content.ntsc-modal { flex: 0 1 auto; }
 
-body.is-mobile .modal-container:has(.ntsc-move-modal) .ntsc-move-modal {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  margin: 0 auto !important;
-  height: auto !important;
-  max-height: 100% !important;
-  transform: none !important;
+body.is-mobile .modal-container.ntsc-has-move-modal .ntsc-move-modal {
   display: flex;
   flex-direction: column;
 }
 
-body .modal .modal-content.ntsc-modal > .setting-item.setting-item {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: flex-start;
-  gap: 8px !important;
-  height: auto !important;
-  min-height: 0 !important;
-  flex: 0 0 auto !important;
+html body.is-mobile .modal-container.ntsc-has-move-modal .ntsc-move-modal:not(#ntsc-specificity) {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0 auto;
+  height: auto;
+  max-height: 100%;
+  transform: none;
 }
-body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-info {
-  flex: 0 1 auto !important;
+
+.modal .modal-content.ntsc-modal > .setting-item.setting-item {
+  justify-content: flex-start;
+}
+
+html body .modal .modal-content.ntsc-modal > .setting-item.setting-item:not(#ntsc-specificity) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto;
+}
+.modal .modal-content.ntsc-modal > .setting-item > .setting-item-info {
   width: auto;
   min-width: 48px;
-  height: auto !important;
 }
-body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-control {
-  flex: 1 1 120px !important;
+html body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-info:not(#ntsc-specificity) {
+  flex: 0 1 auto;
+  height: auto;
+}
+.modal .modal-content.ntsc-modal > .setting-item > .setting-item-control {
   width: auto;
-  height: auto !important;
   padding: 0;
   margin: 0;
+}
+html body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-control:not(#ntsc-specificity) {
+  flex: 1 1 120px;
+  height: auto;
 }
 body .modal .modal-content.ntsc-modal > .setting-item:last-child > .setting-item-info:empty {
   display: none;
@@ -547,24 +582,27 @@ body .modal .modal-content.ntsc-modal > .setting-item input:not([type=checkbox])
 body .modal .modal-content.ntsc-modal > .setting-item input.ntsc-emoji-input {
   width: 70px;
 }
-body .modal:has(.ntsc-modal) {
-  height: auto !important;
-  min-height: 0 !important;
+html body .modal.ntsc-has-modal:not(#ntsc-specificity) {
+  height: auto;
+  min-height: 0;
 }
 @container ntsc-dialog (max-width: 399px) {
-  body .modal .modal-content.ntsc-modal > .setting-item:has(.ntsc-swatches) > .setting-item-control {
-    flex: 1 1 100% !important;
+  html body .modal .modal-content.ntsc-modal > .setting-item.ntsc-has-swatches > .setting-item-control:not(#ntsc-specificity) {
+    flex: 1 1 100%;
   }
 }
 
-body.is-mobile .modal-container:has(.ntsc-move-modal) .ntsc-move-modal {
-  width: 100% !important;
-  max-width: 520px !important;
-  margin: 0 !important;
+body.is-mobile .modal-container.ntsc-has-move-modal .ntsc-move-modal {
   align-self: center;
 }
+
+html body.is-mobile .modal-container.ntsc-has-move-modal .ntsc-move-modal:not(#ntsc-specificity) {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+}
 @container ntsc-dialog (max-width: 399px) {
-  body .modal .modal-content.ntsc-modal .setting-item:has(.ntsc-emoji-input) > .setting-item-control {
+  body .modal .modal-content.ntsc-modal .setting-item.ntsc-has-emoji-input > .setting-item-control {
     justify-content: flex-start;
     padding-left: 8px;
   }
@@ -582,7 +620,8 @@ body.is-mobile .ntsc-list-view.ntsc-list-positioned {
 
 
 /* 0.2.0: chat pictures and custom colors */
-.ntsc-color-probe { position: absolute !important; visibility: hidden !important; pointer-events: none !important; width: 0; height: 0; overflow: hidden; }
+.ntsc-color-probe { width: 0; height: 0; overflow: hidden; }
+html body .ntsc-color-probe:not(#ntsc-specificity) { position: absolute; visibility: hidden; pointer-events: none; }
 .ntsc-avatar { overflow: hidden; box-sizing: border-box; position: relative; flex-shrink: 0; }
 .ntsc-avatar-emoji, .ntsc-avatar-icon { display: flex; align-items: center; justify-content: center; line-height: 1; max-width: 100%; overflow: hidden; }
 .ntsc-avatar-icon svg { width: 55%; height: 55%; }
@@ -596,71 +635,75 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .n
   position: static; display: inline-flex; flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px;
   font-size: 15px; margin-inline-end: 8px; align-self: center;
 }
-.view-header .view-header-title-container:has(.ntsc-header-avatar) { container: ntsc-header / inline-size; }
+.view-header .view-header-title-container.ntsc-has-header-avatar { container: ntsc-header / inline-size; }
 @container ntsc-header (max-width: 95px) {
-  .ntsc-header-avatar { display: none !important; }
+  html body .ntsc-header-avatar:not(#ntsc-specificity) { display: none; }
 }
 .ntsc-root button.ntsc-send { color: var(--ntsc-send-text, #ffffff); }
 
 /* Fixed dialog title and actions, scrolling middle. */
-body .modal-container.ntsc-dialog-container.ntsc-dialog-managed {
-  position: fixed !important;
-  inset: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  padding: var(--ntsc-dialog-top, 8px) var(--ntsc-dialog-right, 8px) var(--ntsc-dialog-bottom, 8px) var(--ntsc-dialog-left, 8px) !important;
-  margin: 0 !important;
+html body .modal-container.ntsc-dialog-container.ntsc-dialog-managed:not(#ntsc-specificity) {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--ntsc-dialog-top, 8px) var(--ntsc-dialog-right, 8px) var(--ntsc-dialog-bottom, 8px) var(--ntsc-dialog-left, 8px);
+  margin: 0;
 }
-body .modal-container.ntsc-dialog-container .modal.ntsc-dialog {
-  position: relative !important;
-  inset: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  box-sizing: border-box !important;
-  width: min(560px, 100%) !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  max-height: 100% !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 12px !important;
-  overflow: hidden !important;
+.modal-container.ntsc-dialog-container .modal.ntsc-dialog {
   transform: none;
-  align-self: center !important;
 }
-body:not(.is-mobile) .modal-container.ntsc-dialog-container .modal.ntsc-dialog {
-  width: min(560px, calc(100vw - 32px)) !important;
-  max-height: min(85vh, 760px) !important;
+html body .modal-container.ntsc-dialog-container .modal.ntsc-dialog:not(#ntsc-specificity) {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  overflow: hidden;
+  align-self: center;
+}
+html body:not(.is-mobile) .modal-container.ntsc-dialog-container .modal.ntsc-dialog:not(#ntsc-specificity) {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(85vh, 760px);
 }
 body .modal.ntsc-dialog > .modal-bg { pointer-events: none; }
-body .modal.ntsc-dialog .modal-content.ntsc-dialog-content {
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  max-height: 100% !important;
-  height: auto !important;
-  overflow: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
+html body .modal.ntsc-dialog .modal-content.ntsc-dialog-content:not(#ntsc-specificity) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  height: auto;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
-body .modal.ntsc-dialog .ntsc-dialog-title {
-  flex: 0 0 auto !important;
-  margin: 0 32px 10px 0 !important;
-  padding: 0 !important;
+.modal.ntsc-dialog .ntsc-dialog-title {
   font-size: var(--font-ui-large, 18px);
   line-height: 1.3;
 }
-body .modal.ntsc-dialog .modal-close-button {
-  position: absolute !important;
-  top: 6px !important;
-  right: 6px !important;
-  inset-inline-end: 6px !important;
+html body .modal.ntsc-dialog .ntsc-dialog-title:not(#ntsc-specificity) {
+  flex: 0 0 auto;
+  margin: 0 32px 10px 0;
+  padding: 0;
+}
+html body .modal.ntsc-dialog .modal-close-button:not(#ntsc-specificity) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  inset-inline-end: 6px;
 }
 body .modal.ntsc-dialog .ntsc-dialog-body {
   flex: 1 1 auto;
@@ -692,16 +735,21 @@ body.is-mobile .modal.ntsc-dialog .ntsc-dialog-footer button {
 }
 .ntsc-dialog-body p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ntsc-dialog textarea.ntsc-edit-area { width: 100%; min-height: 120px; box-sizing: border-box; resize: vertical; font-size: 16px; }
-.ntsc-modal .ntsc-dialog-body [hidden], .ntsc-modal .ntsc-dialog-body .ntsc-panel:not(.is-active-unused)[hidden] { display: none !important; }
+html body .ntsc-modal .ntsc-dialog-body [hidden]:not(#ntsc-specificity),
+html body .ntsc-modal .ntsc-dialog-body .ntsc-panel:not(.is-active-unused)[hidden]:not(#ntsc-specificity) { display: none; }
 
-body .modal.ntsc-move-modal.ntsc-dialog { padding-top: 8px !important; }
-body .modal.ntsc-move-modal.ntsc-dialog .prompt,
-body .modal.ntsc-move-modal.ntsc-dialog .suggestion-container {
-  min-height: 0 !important;
-  overflow-y: auto !important;
+html body .modal.ntsc-move-modal.ntsc-dialog:not(#ntsc-specificity) { padding-top: 8px; }
+.modal.ntsc-move-modal.ntsc-dialog .prompt,
+.modal.ntsc-move-modal.ntsc-dialog .suggestion-container {
   flex: 1 1 auto;
 }
-body .modal.ntsc-move-modal.ntsc-dialog .prompt-input { flex: 0 0 auto; margin: 0 0 8px !important; width: 100% !important; box-sizing: border-box; }
+html body .modal.ntsc-move-modal.ntsc-dialog .prompt:not(#ntsc-specificity),
+html body .modal.ntsc-move-modal.ntsc-dialog .suggestion-container:not(#ntsc-specificity) {
+  min-height: 0;
+  overflow-y: auto;
+}
+.modal.ntsc-move-modal.ntsc-dialog .prompt-input { flex: 0 0 auto; box-sizing: border-box; }
+html body .modal.ntsc-move-modal.ntsc-dialog .prompt-input:not(#ntsc-specificity) { margin: 0 0 8px; width: 100%; }
 body .modal.ntsc-move-modal.ntsc-dialog .suggestion-item { padding: 8px 6px; }
 
 .ntsc-editor-preview {
@@ -721,10 +769,12 @@ body .modal.ntsc-move-modal.ntsc-dialog .suggestion-item { padding: 8px 6px; }
 .ntsc-name-input, .ntsc-emoji-input { margin-top: 6px; }
 .ntsc-editor-modal input.ntsc-emoji-input { width: 100%; }
 .ntsc-tabs { display: flex; gap: 4px; padding: 4px; background: var(--background-secondary); border-radius: 10px; margin-bottom: 10px; }
-body .modal.ntsc-editor-modal .ntsc-tabs button {
+.modal.ntsc-editor-modal .ntsc-tabs button {
   flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 40px; margin: 0; padding: 4px 6px !important; box-shadow: none;
+  min-height: 40px; margin: 0; box-shadow: none;
   background: transparent; border: 0;
+}
+html body .modal.ntsc-editor-modal .ntsc-tabs button:not(#ntsc-specificity) { padding: 4px 6px;
 }
 body .modal.ntsc-editor-modal .ntsc-tabs button.is-selected {
   background: var(--background-primary); color: var(--text-normal);
@@ -737,10 +787,12 @@ body .modal.ntsc-editor-modal .ntsc-tabs button.is-selected {
   max-height: 196px; overflow-y: auto; overscroll-behavior: contain; padding: 4px;
   border: 1px solid var(--background-modifier-border); border-radius: 10px;
 }
-body .modal.ntsc-editor-modal button.ntsc-icon-option {
+.modal.ntsc-editor-modal button.ntsc-icon-option {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; height: 44px; min-width: 0; margin: 0; padding: 0 !important;
+  width: 100%; height: 44px; min-width: 0; margin: 0;
   background: transparent; box-shadow: none; border-radius: 8px;
+}
+html body .modal.ntsc-editor-modal button.ntsc-icon-option:not(#ntsc-specificity) { padding: 0;
 }
 .ntsc-icon-option svg { width: 22px; height: 22px; }
 body .modal.ntsc-editor-modal button.ntsc-icon-option.is-selected {
@@ -750,12 +802,14 @@ body .modal.ntsc-editor-modal button.ntsc-icon-option.is-selected {
 body .modal.ntsc-editor-modal .ntsc-more-icons { margin-top: 6px; width: 100%; }
 .ntsc-image-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ntsc-image-actions button { flex: 1 1 110px; min-height: 40px; }
-.ntsc-editor-modal .ntsc-file-input { display: none !important; }
+html body .ntsc-editor-modal .ntsc-file-input:not(#ntsc-specificity) { display: none; }
 .ntsc-library { margin-top: 8px; }
 .ntsc-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; margin: 8px 0; max-height: 220px; overflow-y: auto; }
-body .modal.ntsc-editor-modal .ntsc-library-item {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; height: auto; min-width: 0;
-  padding: 4px !important; margin: 0; overflow: hidden;
+.modal.ntsc-editor-modal .ntsc-library-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; height: auto; min-width: 0; margin: 0; overflow: hidden;
+}
+html body .modal.ntsc-editor-modal .ntsc-library-item:not(#ntsc-specificity) {
+  padding: 4px;
 }
 .ntsc-library-item img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
 .ntsc-library-item span { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
@@ -769,8 +823,9 @@ body .modal.ntsc-editor-modal .ntsc-library-item {
 .ntsc-editor-modal input.ntsc-hex-input.is-invalid { border-color: var(--text-error); box-shadow: 0 0 0 1px var(--text-error); }
 .ntsc-error { color: var(--text-error); font-size: var(--font-ui-small); margin-top: 5px; }
 
-body .modal.ntsc-dialog.ntsc-dialog-short { padding: 6px 10px !important; }
-body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-title { margin-bottom: 4px !important; font-size: 16px; }
+html body .modal.ntsc-dialog.ntsc-dialog-short:not(#ntsc-specificity) { padding: 6px 10px; }
+.modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-title { font-size: 16px; }
+html body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-title:not(#ntsc-specificity) { margin-bottom: 4px; }
 body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-body { padding-bottom: 3px; }
 body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-footer { padding-top: 5px; }
 body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-footer button { min-height: 36px; padding: 3px 10px; }
@@ -790,7 +845,7 @@ body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-footer button { min-heigh
 }
 
 /* Chat list button belongs to the chat itself and stays in line with its header. */
-body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button {
+.workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button {
   position: absolute;
   z-index: 20;
   display: inline-flex;
@@ -801,14 +856,16 @@ body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  margin: 0 !important;
-  padding: 0 !important;
   border: 0;
   border-radius: 50%;
   background: var(--background-secondary);
   color: var(--text-normal);
   box-shadow: none;
   cursor: pointer;
+}
+html body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button:not(#ntsc-specificity) {
+  margin: 0;
+  padding: 0;
 }
 body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button svg {
   width: 22px;
@@ -817,48 +874,52 @@ body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button
 body .workspace-leaf-content.ntsc-has-list-button .view-header .view-header-title-container {
   min-width: 0;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-list"] .view-actions :is(.ntsc-chat-only-action, .ntsc-md-action) {
-  display: none !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-list"] .view-actions :is(.ntsc-chat-only-action, .ntsc-md-action):not(#ntsc-specificity) {
+  display: none;
 }
 
 /* Avoid an empty native title row above our fixed dialog title. */
-body .modal.ntsc-dialog:has(.ntsc-dialog-title) > .modal-header:not(:has(.modal-title:not(:empty))) {
-  display: none !important;
+html body .modal.ntsc-dialog.ntsc-has-dialog-title > .modal-header.ntsc-empty-modal-header:not(#ntsc-specificity) {
+  display: none;
 }
-body .modal.ntsc-dialog:has(.ntsc-dialog-title) > .modal-header-button {
-  position: absolute !important;
-  top: 6px !important;
-  right: 6px !important;
-  inset-inline: auto 6px !important;
-  width: 36px !important;
-  height: 36px !important;
-  margin: 0 !important;
+.modal.ntsc-dialog.ntsc-has-dialog-title > .modal-header-button {
   z-index: 3;
 }
-body .modal.ntsc-dialog .ntsc-dialog-title {
+html body .modal.ntsc-dialog.ntsc-has-dialog-title > .modal-header-button:not(#ntsc-specificity) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  inset-inline: auto 6px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+.modal.ntsc-dialog .ntsc-dialog-title {
   min-height: 32px;
   display: flex;
   align-items: center;
-  margin-right: 40px !important;
+}
+html body .modal.ntsc-dialog .ntsc-dialog-title:not(#ntsc-specificity) {
+  margin-right: 40px;
 }
 
 body.obsidian-app .ntsc-view .ntsc-root { box-sizing: border-box; }
 
-body .modal-container.ntsc-dialog-container .ntsc-move-modal.ntsc-dialog {
-  background: var(--background-primary) !important;
+html body .modal-container.ntsc-dialog-container .ntsc-move-modal.ntsc-dialog:not(#ntsc-specificity) {
+  background: var(--background-primary);
 }
 
 /* 0.2.1: themes and snippets repaint buttons, so keep Send in the chat color with its matching readable arrow. */
-.ntsc-root .ntsc-composer button.ntsc-send,
-.ntsc-root .ntsc-composer button.ntsc-send:hover,
-.ntsc-root .ntsc-composer button.ntsc-send:active {
-  background: var(--ntsc-color) !important;
-  color: var(--ntsc-send-text, #ffffff) !important;
+html body .ntsc-root .ntsc-composer button.ntsc-send:not(#ntsc-specificity),
+html body .ntsc-root .ntsc-composer button.ntsc-send:hover:not(#ntsc-specificity),
+html body .ntsc-root .ntsc-composer button.ntsc-send:active:not(#ntsc-specificity) {
+  background: var(--ntsc-color);
+  color: var(--ntsc-send-text, #ffffff);
 }
 
 
 /* 0.2.2: the chat picture and name open Edit chat. Folder breadcrumbs remain Obsidian's. */
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button {
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button {
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
@@ -871,12 +932,7 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header bu
   max-width: 100%;
   height: 44px;
   min-height: 44px;
-  padding: 0 6px !important;
-  margin: 0 !important;
-  border: 0 !important;
   border-radius: 12px;
-  background: transparent !important;
-  box-shadow: none !important;
   color: inherit;
   font: inherit;
   font-weight: var(--font-semibold, 600);
@@ -887,6 +943,13 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header bu
   -webkit-touch-callout: none;
   user-select: none;
   touch-action: manipulation;
+}
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:not(#ntsc-specificity) {
+  padding: 0 6px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button * {
   pointer-events: none;
@@ -901,21 +964,24 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header bu
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active,
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:hover {
-  background: var(--background-modifier-hover) !important;
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active,
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:hover {
   opacity: 0.8;
+}
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:not(#ntsc-specificity),
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:hover:not(#ntsc-specificity) {
+  background: var(--background-modifier-hover);
 }
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-profile-header > .view-header-title {
-  display: none !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-profile-header > .view-header-title:not(#ntsc-specificity) {
+  display: none;
 }
 @media (hover: hover) {
-  body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:hover {
-    background: var(--background-modifier-hover) !important;
+  html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:hover:not(#ntsc-specificity) {
+    background: var(--background-modifier-hover);
   }
 }
 .ntsc-chat-row {
@@ -924,33 +990,41 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .n
   user-select: none;
 }
 
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-avatar-button {
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-avatar-button {
   flex: 0 0 44px;
   width: 44px;
-  padding: 0 !important;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-name-button {
-  padding: 0 2px !important;
+
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-avatar-button:not(#ntsc-specificity) {
+  padding: 0;
+}
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-name-button {
   flex: 0 1 auto;
+}
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-name-button:not(#ntsc-specificity) {
+  padding: 0 2px;
 }
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-profile-header {
   gap: 2px;
 }
 
 /* Avatars are only the emoji, icon, or round picture. */
-body .ntsc-avatar,
-body .workspace-leaf-content .view-header .ntsc-avatar.ntsc-header-avatar {
-  background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  outline: none !important;
+.ntsc-avatar,
+.workspace-leaf-content .view-header .ntsc-avatar.ntsc-header-avatar {
   border-radius: 0;
-  color: var(--text-normal) !important;
   padding: 0;
 }
-body .ntsc-avatar::before,
-body .ntsc-avatar::after { content: none !important; display: none !important; }
+html body .ntsc-avatar:not(#ntsc-specificity),
+html body .workspace-leaf-content .view-header .ntsc-avatar.ntsc-header-avatar:not(#ntsc-specificity) {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: 0;
+  outline: none;
+  color: var(--text-normal);
+}
+html body .ntsc-avatar:not(#ntsc-specificity)::before,
+html body .ntsc-avatar:not(#ntsc-specificity)::after { content: none; display: none; }
 
 body .ntsc-avatar .ntsc-avatar-emoji {
   display: flex;
@@ -963,15 +1037,19 @@ body .ntsc-avatar .ntsc-avatar-emoji {
   font-size: 36px;
   overflow: visible;
 }
-body .ntsc-avatar .ntsc-avatar-icon {
+.ntsc-avatar .ntsc-avatar-icon {
   width: 100%;
   height: 100%;
-  color: var(--text-normal) !important;
 }
-body .ntsc-avatar .ntsc-avatar-icon svg {
+html body .ntsc-avatar .ntsc-avatar-icon:not(#ntsc-specificity) {
+  color: var(--text-normal);
+}
+.ntsc-avatar .ntsc-avatar-icon svg {
   width: 70%;
   height: 70%;
-  color: var(--text-normal) !important;
+}
+html body .ntsc-avatar .ntsc-avatar-icon svg:not(#ntsc-specificity) {
+  color: var(--text-normal);
 }
 body .ntsc-avatar img.ntsc-avatar-image {
   width: 100%;
@@ -999,17 +1077,20 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header bu
   font-size: 29px;
 }
 
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed {
-  background: var(--background-modifier-hover) !important;
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed {
   opacity: 0.8;
+}
+
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed:not(#ntsc-specificity) {
+  background: var(--background-modifier-hover);
 }
 
 body .ntsc-root .ntsc-composer button.ntsc-send {
   transition-property: opacity, transform;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed,
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active {
-  background: color-mix(in srgb, var(--text-normal) 10%, transparent) !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed:not(#ntsc-specificity),
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:not(#ntsc-specificity) {
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent);
 }
 
 body.is-mobile .workspace-leaf-content.ntsc-has-list-button > .view-header[data-ntsc-shift] {
@@ -1021,8 +1102,8 @@ body .modal.ntsc-editor-modal .ntsc-image-actions button {
   min-height: 44px;
   min-width: 44px;
 }
-body .modal-container.ntsc-dialog-container .modal.ntsc-dialog.ntsc-crop-modal {
-  width: min(600px, 100%) !important;
+html body .modal-container.ntsc-dialog-container .modal.ntsc-dialog.ntsc-crop-modal:not(#ntsc-specificity) {
+  width: min(600px, 100%);
 }
 .ntsc-crop-stage {
   position: relative;
@@ -1085,21 +1166,23 @@ body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
   margin: 0;
   touch-action: pan-x;
 }
-body .modal.ntsc-dialog.ntsc-crop-modal button {
+.modal.ntsc-dialog.ntsc-crop-modal button {
   min-width: 44px;
-  min-height: 44px !important;
 }
-body .modal.ntsc-dialog.ntsc-crop-modal .modal-close-button,
-body .modal.ntsc-dialog.ntsc-crop-modal > .modal-header-button {
-  width: 44px !important;
-  height: 44px !important;
+html body .modal.ntsc-dialog.ntsc-crop-modal button:not(#ntsc-specificity) {
+  min-height: 44px;
+}
+html body .modal.ntsc-dialog.ntsc-crop-modal .modal-close-button:not(#ntsc-specificity),
+html body .modal.ntsc-dialog.ntsc-crop-modal > .modal-header-button:not(#ntsc-specificity) {
+  width: 44px;
+  height: 44px;
 }
 .ntsc-crop-hint { margin-top: 8px; }
 .ntsc-dialog-short.ntsc-crop-modal .ntsc-crop-hint { margin-top: 3px; }
 
-body .modal-container.ntsc-dialog-container.ntsc-under-crop {
-  visibility: hidden !important;
-  pointer-events: none !important;
+html body .modal-container.ntsc-dialog-container.ntsc-under-crop:not(#ntsc-specificity) {
+  visibility: hidden;
+  pointer-events: none;
 }
 body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
   appearance: none;
@@ -1124,11 +1207,14 @@ body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range::-
   box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
 }
 
-body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
-  border: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
+.modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
   --slider-thumb-color: var(--text-normal);
+}
+
+html body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range:not(#ntsc-specificity) {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
 /* 0.3.1: picture and name live in a bar owned by the chat view, not in Obsidian's header. */
@@ -1150,7 +1236,7 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] > .ntsc-profile
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] > .ntsc-profile-bar > button.ntsc-profile-button {
   pointer-events: auto;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-button {
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-button {
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
@@ -1159,12 +1245,7 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-b
   min-width: 44px;
   height: 44px;
   min-height: 44px;
-  padding: 0 6px !important;
-  margin: 0 !important;
-  border: 0 !important;
   border-radius: 12px;
-  background: transparent !important;
-  box-shadow: none !important;
   color: var(--text-normal);
   font: inherit;
   font-weight: var(--font-semibold, 600);
@@ -1174,14 +1255,25 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-b
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button {
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-button:not(#ntsc-specificity) {
+  padding: 0 6px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button {
   flex: 0 0 44px;
   width: 44px;
-  padding: 0 !important;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-name-button {
-  padding: 0 2px !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button:not(#ntsc-specificity) {
+  padding: 0;
+}
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-name-button {
   min-width: 44px;
+}
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-name-button:not(#ntsc-specificity) {
+  padding: 0 2px;
 }
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-profile-name {
   display: block;
@@ -1190,16 +1282,18 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-b
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-header-avatar {
-  display: inline-flex !important;
+.workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-header-avatar {
   width: 34px;
   height: 34px;
   margin: 0;
 }
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-header-avatar:not(#ntsc-specificity) {
+  display: inline-flex;
+}
 /* Obsidian's own title and breadcrumbs would duplicate the name we draw ourselves. */
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title,
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent {
-  display: none !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title:not(#ntsc-specificity),
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent:not(#ntsc-specificity) {
+  display: none;
 }
 
 /* 0.3.2: default color follows the vault's own accent setting. */
@@ -1219,20 +1313,20 @@ body .modal.ntsc-editor-modal button.ntsc-vault-accent.is-selected {
 }
 .ntsc-vault-accent-check { margin-left: auto; display: none; align-items: center; }
 body .modal.ntsc-editor-modal button.ntsc-vault-accent.is-selected .ntsc-vault-accent-check { display: inline-flex; }
-body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content,
-body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, strong, em, del, span, pre, pre code, code, a, mark, table, th, td, div),
-body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta,
-body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta *,
-body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-reply-quote {
-  color: var(--ntsc-text) !important;
+html body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content:not(#ntsc-specificity),
+html body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, strong, em, del, span, pre, pre code, code, a, mark, table, th, td, div):not(#ntsc-specificity),
+html body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta:not(#ntsc-specificity),
+html body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta *:not(#ntsc-specificity),
+html body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-reply-quote:not(#ntsc-specificity) {
+  color: var(--ntsc-text);
 }
 body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta,
 body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-reply-quote { opacity: 1; }
 body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content :is(mark, pre) { background: var(--ntsc-code-bg); }
-body .ntsc-uses-vault-accent .ntsc-bubble svg { color: var(--ntsc-text) !important; }
-body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg,
-body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg * {
-  color: var(--ntsc-send-text) !important;
+html body .ntsc-uses-vault-accent .ntsc-bubble svg:not(#ntsc-specificity) { color: var(--ntsc-text); }
+html body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg:not(#ntsc-specificity),
+html body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg *:not(#ntsc-specificity) {
+  color: var(--ntsc-send-text);
 }
 
 /* 0.3.3: note links in messages and link suggestions while typing. */
@@ -1242,7 +1336,7 @@ body .ntsc-link-suggest {
   padding: 4px; border: 1px solid var(--background-modifier-border); border-radius: 12px;
   background: var(--background-primary); color: var(--text-normal); box-shadow: var(--shadow-l);
 }
-body .ntsc-link-suggest[hidden] { display: none !important; }
+html body .ntsc-link-suggest[hidden]:not(#ntsc-specificity) { display: none; }
 body .ntsc-link-suggest button.ntsc-link-option {
   display: flex; align-items: center; justify-content: flex-start; gap: 10px;
   width: 100%; min-height: 48px; height: auto; margin: 0; padding: 4px 10px; box-sizing: border-box;
@@ -1260,42 +1354,50 @@ body .ntsc-link-suggest button.ntsc-link-option:active { background: var(--backg
 .ntsc-link-option-detail { font-size: 12px; line-height: 17px; color: var(--text-muted); }
 .ntsc-link-empty { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; color: var(--text-muted); }
 
-body .ntsc-root :is(.ntsc-content, .ntsc-raw) a,
-body .ntsc-root .ntsc-content a.internal-link,
-body .ntsc-root .ntsc-content a.external-link {
-  color: var(--ntsc-text, var(--text-normal)) !important;
-  text-decoration-line: underline !important;
-  text-decoration-style: solid;
-  text-decoration-thickness: 1.5px;
+.ntsc-root :is(.ntsc-content, .ntsc-raw) a,
+.ntsc-root .ntsc-content a.internal-link,
+.ntsc-root .ntsc-content a.external-link {
   text-underline-offset: 2px;
   cursor: pointer;
   overflow-wrap: anywhere;
   -webkit-touch-callout: none;
 }
-body .ntsc-root .ntsc-raw a { color: var(--text-accent, var(--text-normal)) !important; }
-body .ntsc-root :is(.ntsc-content, .ntsc-raw) a.internal-link.is-unresolved {
-  text-decoration-style: dashed !important;
-  text-decoration-thickness: 1px;
+
+html body .ntsc-root :is(.ntsc-content, .ntsc-raw) a:not(#ntsc-specificity),
+html body .ntsc-root .ntsc-content a.internal-link:not(#ntsc-specificity),
+html body .ntsc-root .ntsc-content a.external-link:not(#ntsc-specificity) {
+  color: var(--ntsc-text, var(--text-normal));
+  text-decoration: underline;
+}
+html body .ntsc-root .ntsc-raw a:not(#ntsc-specificity) { color: var(--text-accent, var(--text-normal)); }
+html body .ntsc-root :is(.ntsc-content, .ntsc-raw) a.internal-link.is-unresolved:not(#ntsc-specificity) {
+  text-decoration: none;
+  background-image: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 5px);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 calc(100% - 1px);
 }
 body .ntsc-root .ntsc-content a.ntsc-embed-link { display: block; margin-bottom: 4px; font-weight: 600; }
 body .ntsc-root .ntsc-content .internal-embed { max-width: 100%; }
 
 /* 0.3.4: optional tagline centered beneath the profile picture and name. */
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline {
+.workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline {
   width: max-content;
   position: absolute; z-index: 21; display: block; box-sizing: border-box;
-  height: 22px; min-height: 0; min-width: 0; margin: 0; padding: 2px 4px;
-  border: 0 !important; border-radius: 8px; background: transparent !important; box-shadow: none !important;
+  height: 22px; min-height: 0; min-width: 0; margin: 0; padding: 2px 4px; border-radius: 8px;
   color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 400;
   line-height: 18px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   opacity: 1; visibility: visible; cursor: pointer; pointer-events: auto;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:not(#ntsc-specificity) {
+  border: 0; background: transparent; box-shadow: none;
+}
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline > .ntsc-profile-tagline-text {
   display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
 }
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:active {
-  background: color-mix(in srgb, var(--text-normal) 10%, transparent) !important;
+html body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:active:not(#ntsc-specificity) {
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent);
 }
 body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:focus-visible {
   outline: 2px solid var(--interactive-accent); outline-offset: -2px;
@@ -1304,7 +1406,7 @@ body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-p
 
 /* 0.3.5: leave room for emoji glyphs, including the larger Apple Color Emoji font. */
 body .ntsc-avatar.is-emoji,
-body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button:has(> .ntsc-avatar.is-emoji) {
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button.ntsc-has-emoji-avatar {
   overflow: visible;
 }
 body .ntsc-avatar .ntsc-avatar-emoji {
@@ -1394,8 +1496,7 @@ body .ntsc-list-view .ntsc-list > button.ntsc-hit {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   align-items: center;
-  column-gap: 12px;
-  row-gap: 2px;
+  gap: 2px 12px;
 }
 body .ntsc-list-view .ntsc-list > button.ntsc-hit > .ntsc-avatar {
   grid-column: 1;
@@ -1442,7 +1543,7 @@ body .ntsc-list-view .ntsc-list .ntsc-section-title {
   body .ntsc-list-view .ntsc-search { margin-left: 10px; margin-right: 10px; }
   body .ntsc-list-view .ntsc-list { margin-left: 10px; margin-right: 10px; }
   body .ntsc-list-view .ntsc-list > button.ntsc-chat-row { gap: 10px; padding: 10px; }
-  body .ntsc-list-view .ntsc-list > button.ntsc-hit { column-gap: 10px; padding: 10px; }
+  body .ntsc-list-view .ntsc-list > button.ntsc-hit { gap: 2px 10px; padding: 10px; }
 }
 
 body .ntsc-list-view .ntsc-list .ntsc-hit-title > span:last-child {

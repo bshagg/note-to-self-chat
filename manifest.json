@@ -1,7 +1,7 @@
 {
   "id": "note-to-self-chat",
   "name": "Note to Self Chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.7.2",
   "description": "Write notes to yourself as chat bubbles, with pins, photos, colors and linked notes.",
   "author": "Brandon Shagg",

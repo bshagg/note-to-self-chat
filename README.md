@@ -155,6 +155,12 @@ The `nts-dashboard` CSS class applies the plugin's dashboard styling to embedded
 
 Chats and photos are stored in your vault. The plugin does not require an account and does not collect telemetry or send your data anywhere. If a message contains a link to or an embed from an external website, Obsidian may load that external content as it does in other notes.
 
+### Privacy and permissions
+
+- **Vault file list:** the plugin reads the list of files in your vault (`vault.getMarkdownFiles`, `vault.getFiles`) to build the chat list, to suggest notes when you type `[[` to link a note, and to search messages across chats. It only looks at file paths and note contents inside your vault.
+- **Clipboard:** "Copy message" writes the selected message text to the system clipboard. When you paste into the message box, the plugin reads the pasted content from that paste event so it can attach pasted images.
+- **No network:** the plugin makes no network requests, and nothing from your vault is sent anywhere.
+
 ## Development
 
 ```sh

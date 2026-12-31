@@ -1,6 +1,6 @@
 {
   "name": "note-to-self-chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write notes to yourself as chat bubbles, with pins, photos, colors and linked notes.",
   "private": true,
   "main": "main.js",
