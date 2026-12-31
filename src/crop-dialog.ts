@@ -304,7 +304,7 @@ export class CropModal extends Modal {
 			try {
 				const c = { ...this.crop };
 				const r = cropRect(c);
-				const out = this.contentEl.ownerDocument.createElement("canvas");
+				const out = createEl("canvas");
 				out.width = out.height = outputSize(c);
 				const ctx = out.getContext("2d");
 				if (!ctx) throw new Error("Could not crop this image.");

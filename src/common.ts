@@ -204,6 +204,7 @@ export class MoveModal extends SuggestModal<TFile> {
 	private cleanup: (() => void) | null = null;
 	onOpen(): void {
 		this.modalEl.addClass("ntsc-move-modal");
+		this.containerEl.addClass("ntsc-has-move-modal");
 		void super.onOpen();
 		this.cleanup = manageDialog(this);
 	}

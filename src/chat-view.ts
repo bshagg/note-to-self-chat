@@ -572,6 +572,10 @@ export class ChatView extends FileView {
 		if (profile.nextElementSibling !== nameButton) bar.appendChild(nameButton);
 		const avatar = profile.querySelector<HTMLElement>(".ntsc-avatar")!;
 		renderFileAvatar(this.app, avatar, this.file);
+		profile.toggleClass("ntsc-has-emoji-avatar", avatar.hasClass("is-emoji"));
+		for (const c of Array.from(this.containerEl.querySelectorAll<HTMLElement>(".view-header .view-header-title-container"))) {
+			c.toggleClass("ntsc-has-header-avatar", !!c.querySelector(".ntsc-header-avatar"));
+		}
 		nameButton.querySelector<HTMLElement>(".ntsc-profile-name")!.setText(this.file.basename);
 		const tagline = readTagline(fm["tagline"]);
 		if (tagline) {

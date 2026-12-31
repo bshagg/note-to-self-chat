@@ -3,10 +3,23 @@ import { LinkSuggest } from "./link-suggest";
 import { Modal, Notice, Platform } from "obsidian";
 import { bottomNavigationTop, createInsetProbe } from "./common";
 
+/**
+ * Replace the former :has() selectors for dialog headers: mark dialogs that draw their own
+ * title, and native header rows whose title is empty (those rows are hidden by styles.css).
+ */
+function markDialogHeader(el: HTMLElement): void {
+	el.toggleClass("ntsc-has-dialog-title", !!el.querySelector(".ntsc-dialog-title"));
+	for (const header of Array.from(el.querySelectorAll<HTMLElement>(":scope > .modal-header"))) {
+		const title = header.querySelector<HTMLElement>(".modal-title");
+		header.toggleClass("ntsc-empty-modal-header", !(title && !title.matches(":empty")));
+	}
+}
+
 /** Keep a dialog inside the usable screen, with a fixed title and fixed action buttons. */
 export function manageDialog(modal: Modal, sections?: { title: HTMLElement; body: HTMLElement; footer: HTMLElement }): () => void {
 	const el = modal.modalEl;
 	el.addClass("ntsc-dialog");
+	markDialogHeader(el);
 	const doc = el.ownerDocument;
 	const win = doc.defaultView ?? window;
 	const container = modal.containerEl;
@@ -117,6 +130,9 @@ export function dialogSections(modal: Modal, titleText: string): { title: HTMLEl
 	const c = modal.contentEl;
 	c.empty();
 	c.addClass("ntsc-modal");
+	// Mark the surrounding modal so styles.css can target it without :has().
+	modal.modalEl.addClass("ntsc-has-modal");
+	modal.containerEl.addClass("ntsc-has-modal");
 	const title = c.createEl("h3", { text: titleText, cls: "ntsc-dialog-title" });
 	const body = c.createDiv({ cls: "ntsc-dialog-body" });
 	const footer = c.createDiv({ cls: "ntsc-dialog-footer" });

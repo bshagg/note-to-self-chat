@@ -99,6 +99,18 @@ export default class NoteToSelfChatPlugin extends Plugin {
 		// "Show as chat" button in the header of a chat note opened as plain Markdown
 		this.registerEvent(this.app.workspace.on("file-open", () => this.addMarkdownActions()));
 		this.registerEvent(this.app.workspace.on("layout-change", () => this.addMarkdownActions()));
+		this.registerEvent(this.app.workspace.on("layout-change", () => this.markDashboardLeaves()));
+		this.registerEvent(this.app.workspace.on("file-open", () => this.markDashboardLeaves()));
+		this.registerEvent(this.app.metadataCache.on("changed", () => this.markDashboardLeaves()));
+		this.app.workspace.onLayoutReady(() => this.markDashboardLeaves());
+	}
+
+	/** Mark leaves whose Markdown source view is a dashboard, replacing a former :has() selector in styles.css. */
+	private markDashboardLeaves(): void {
+		this.app.workspace.iterateAllLeaves((leaf) => {
+			const c = leaf.view.containerEl;
+			c.toggleClass("ntsc-dashboard-source", !!c.querySelector(".markdown-source-view.nts-dashboard"));
+		});
 	}
 
 	onunload(): void {
@@ -109,6 +121,10 @@ export default class NoteToSelfChatPlugin extends Plugin {
 			holder.ntscAction?.remove();
 			if (holder.ntscAction) delete holder.ntscAction;
 		});
+		for (const el of Array.from(activeDocument.querySelectorAll(".ntsc-has-md-action, .ntsc-dashboard-source"))) {
+			el.removeClass("ntsc-has-md-action");
+			el.removeClass("ntsc-dashboard-source");
+		}
 	}
 
 	private convertOpenLeaves(): void {
@@ -132,6 +148,7 @@ export default class NoteToSelfChatPlugin extends Plugin {
 				const holder = v as unknown as { ntscAction?: HTMLElement };
 				holder.ntscAction?.remove();
 				if (holder.ntscAction) delete holder.ntscAction;
+				v.containerEl.querySelector(".view-header .view-actions.ntsc-has-md-action")?.removeClass("ntsc-has-md-action");
 				if (!(v instanceof ChatView)) {
 					v.containerEl.querySelectorAll(".ntsc-chat-only-action, .ntsc-md-action, .ntsc-chat-list-button, .ntsc-header-avatar, .ntsc-profile-button").forEach((e) => e.remove());
 				}
@@ -145,10 +162,11 @@ export default class NoteToSelfChatPlugin extends Plugin {
 				return;
 			}
 			const holder = v as unknown as { ntscAction?: HTMLElement };
-			if (holder.ntscAction && holder.ntscAction.isConnected) return;
+			if (holder.ntscAction && holder.ntscAction.isConnected) { holder.ntscAction.parentElement?.addClass("ntsc-has-md-action"); return; }
 			const file = v.file;
 			const el = v.addAction("message-circle", "Show as chat", () => void this.showChat(leaf, file));
 			el.addClass("ntsc-md-action");
+			el.parentElement?.addClass("ntsc-has-md-action");
 			holder.ntscAction = el;
 		});
 	}

@@ -481,7 +481,7 @@ export class NewChatModal extends Modal {
 			}
 		});
 		taglineInput.addEventListener("input", (e) => {
-			if ((e as InputEvent).isComposing) return;
+			if (e.isComposing) return;
 			const chars = Array.from(taglineInput.value);
 			if (chars.length > TAGLINE_LIMIT) taglineInput.value = chars.slice(0, TAGLINE_LIMIT).join("");
 		});
