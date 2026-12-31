@@ -13,6 +13,81 @@ Note to Self Chat turns ordinary Markdown notes into conversations with yourself
 - **Press-and-hold actions:** Press and hold a message on mobile, or right-click it on desktop, to reply, pin, edit, copy, move, or delete it.
 - **Dashboard with Bases:** Show your chats on a dashboard using Obsidian's core Bases plugin.
 - **Plain Markdown:** Switch any chat to the normal Markdown view at any time.
+- **Reminders:** Set a reminder for a chat when the optional Reminder plugin is installed.
+
+## Screenshots
+
+The screenshots below use a demo vault with sample content.
+
+### Chat list
+
+![The desktop chat list, with pinned Me and Reading List chats at the top and different pictures for each chat.](images/chat-list.png)
+
+*Pinned chats stay at the top of the chat list.*
+
+### Conversation
+
+![The Ideas chat, showing a photo, links to notes, a pinned message, and a reply.](images/chat-conversation.png)
+
+*Write in chat bubbles, link to your notes, send photos, and reply to or pin messages.*
+
+### Link suggestions
+
+![The message composer replying to a message and showing link suggestions.](images/message-link-suggestions.png)
+
+*Type `[[` in the message box to find and insert a link to another note.*
+
+### Message actions
+
+![The message actions menu: Reply, Pin, Edit, Copy, Move to chat, and Delete.](images/message-actions.png)
+
+*Press and hold a message on mobile, or right-click it on desktop, to open its actions.*
+
+### Editing messages
+
+![The Edit message dialog.](images/edit-message.png)
+
+*Edit a sent message without leaving the conversation.*
+
+### Chat options
+
+![The chat options menu, including pinning, an optional reminder, and switching to plain Markdown.](images/chat-options.png)
+
+*Use the chat menu to pin a chat, open plain Markdown, or set a reminder with the optional Reminder plugin.*
+
+### Chat profile and appearance
+
+![The profile editor showing the tagline, picture choices, and all color options.](images/chat-profile.png)
+
+*Customize each chat with a tagline, an emoji, icon, or image, and a color.*
+
+### Circular avatar crop
+
+![The circular crop dialog for a generated fox avatar.](images/avatar-crop.png)
+
+*Move and zoom an image to crop it into a circular chat picture.*
+
+### Search
+
+![Search results across several chats, with the word weekend highlighted.](images/chat-search.png)
+
+*Search your chats and messages; matching text is highlighted.*
+
+### Dashboard
+
+![The dashboard with two embedded Bases: all chats and pinned chats.](images/dashboard.png)
+
+*Collect your chats on a dashboard with embedded Obsidian Bases.*
+
+### Mobile
+
+<p align="center">
+<img src="images/mobile-chat-list.png" alt="The mobile chat list" width="45%">
+&nbsp;
+<img src="images/mobile-chat.png" alt="A chat on a smaller mobile screen" width="30%">
+</p>
+
+*Browse and write chats in Obsidian's mobile layout.*
 
 ## Installation
 
