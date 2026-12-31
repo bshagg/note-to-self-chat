@@ -1,0 +1,27 @@
+{
+  "name": "note-to-self-chat",
+  "version": "1.0.0",
+  "description": "Write notes to yourself as chat bubbles, with pins, photos, colors and linked notes.",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs watch",
+    "build": "tsc -noEmit -p tsconfig.json && node esbuild.config.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bshagg/note-to-self-chat.git"
+  },
+  "keywords": [],
+  "author": "Brandon Shagg",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

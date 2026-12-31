@@ -1,0 +1,1454 @@
+
+/* Note to Self Chat (custom plugin). Uses Obsidian variables so it follows the theme. */
+.ntsc-view { padding: 0 !important; overflow: hidden; }
+.ntsc-root {
+  --ntsc-color: var(--nts-vault-accent, hsl(var(--accent-h, 254), var(--accent-s, 80%), var(--accent-l, 68%)));
+  --ntsc-kb: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--background-primary);
+  padding-bottom: var(--ntsc-kb);
+}
+.ntsc-pinned { display: none; flex: 0 0 auto; border-bottom: 1px solid var(--background-modifier-border); background: var(--background-secondary); }
+.ntsc-pinned.has-pinned { display: block; }
+.ntsc-pinned-head { display: flex; align-items: center; gap: 6px; padding: 6px 12px 2px; font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.ntsc-pinned-icon svg { width: 14px; height: 14px; }
+.ntsc-pinned-list { display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 8px; -webkit-overflow-scrolling: touch; }
+.ntsc-pinned-item {
+  flex: 0 0 auto; max-width: 220px; min-height: 36px; padding: 6px 12px;
+  border-radius: 12px; border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--ntsc-color);
+  background: var(--background-primary); color: var(--text-normal);
+  box-shadow: none; font-size: var(--font-ui-small); text-align: left;
+}
+.ntsc-pinned-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+
+.ntsc-scroll { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 8px 10px 12px; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
+.ntsc-day { text-align: center; margin: 12px 0 6px; }
+.ntsc-day span { font-size: var(--font-ui-smaller); color: var(--text-muted); background: var(--background-secondary); padding: 2px 10px; border-radius: 10px; }
+.ntsc-row { display: flex; justify-content: flex-end; align-items: flex-end; gap: 2px; margin: 3px 0; }
+.ntsc-bubble {
+  max-width: 75%;
+  min-width: 56px;
+  padding: 7px 12px 4px;
+  border-radius: 18px;
+  border-bottom-right-radius: 6px;
+  background: var(--ntsc-color);
+  color: var(--ntsc-text, #ffffff);
+  overflow-wrap: anywhere;
+  -webkit-touch-callout: none;
+}
+.theme-light .ntsc-bubble { background: color-mix(in srgb, var(--ntsc-color) 92%, black); }
+.theme-dark .ntsc-bubble { background: color-mix(in srgb, var(--ntsc-color) 86%, black); }
+.ntsc-row.is-pinned .ntsc-bubble { box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 4px var(--text-accent); }
+.ntsc-row.is-flash .ntsc-bubble { animation: ntsc-flash 1.2s ease; }
+@keyframes ntsc-flash { 0%, 100% { filter: none; } 30% { filter: brightness(1.35); } }
+.ntsc-content { color: var(--ntsc-text, #ffffff); font-size: var(--font-text-size); line-height: 1.4; }
+.ntsc-content > :first-child { margin-top: 0; }
+.ntsc-content > :last-child { margin-bottom: 0; }
+.ntsc-content p { margin: 0.2em 0; }
+.ntsc-content a, .ntsc-content a.internal-link { color: var(--ntsc-text, #ffffff); text-decoration: underline; }
+.ntsc-content code { background: var(--ntsc-code-bg, rgba(255,255,255,0.18)); color: var(--ntsc-text, #ffffff); }
+.ntsc-content img { max-width: 100%; border-radius: 12px; display: block; margin: 2px 0; }
+.ntsc-content .image-embed { margin: 2px 0; }
+.ntsc-meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11px; opacity: 0.85; margin-top: 1px; }
+.ntsc-meta-pin svg { width: 11px; height: 11px; }
+.ntsc-reply-quote { border-left: 3px solid var(--ntsc-text, #ffffff); padding: 2px 6px; margin: 2px 0 4px; font-size: var(--font-ui-smaller); opacity: 0.9; background: var(--ntsc-code-bg, rgba(255,255,255,0.12)); border-radius: 6px; cursor: pointer; }
+.ntsc-raw { margin: 6px 4px; color: var(--text-muted); font-size: var(--font-ui-small); }
+.ntsc-empty { margin: auto; text-align: center; color: var(--text-muted); padding: 30px 10px; }
+.ntsc-empty-title { font-weight: var(--font-semibold); color: var(--text-normal); }
+
+.ntsc-composer {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.is-mobile .ntsc-composer { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+.ntsc-composer-row { display: flex; align-items: flex-end; gap: 6px; }
+.ntsc-icon-btn {
+  flex: 0 0 auto; width: 44px; height: 44px; min-width: 44px; padding: 0;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--background-secondary); color: var(--text-muted); border: none; box-shadow: none;
+}
+.ntsc-icon-btn svg { width: 22px; height: 22px; }
+.ntsc-send { background: var(--ntsc-color); color: var(--ntsc-send-text, #ffffff); }
+.ntsc-file-input { display: none; }
+.ntsc-input {
+  height: auto;
+  flex: 1 1 auto; min-height: 44px; max-height: 160px; resize: none;
+  font-size: 16px; line-height: 1.35; padding: 10px 14px;
+  border-radius: 22px; border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary); color: var(--text-normal);
+  box-shadow: none;
+}
+.ntsc-reply-bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 6px 50px; color: var(--text-muted); font-size: var(--font-ui-small); }
+.ntsc-reply-text { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 3px solid var(--ntsc-color); padding-left: 6px; }
+.ntsc-reply-cancel { width: 44px; height: 44px; min-width: 44px; }
+
+/* chat list */
+.ntsc-list-view { padding: 0 !important; }
+.ntsc-list-view .ntsc-list-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 4px; }
+.ntsc-list-view h2 { margin: 0; }
+.ntsc-new-btn { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 22px; }
+.ntsc-search { display: flex; align-items: center; gap: 6px; margin: 6px 14px 8px; padding: 0 12px; min-height: 44px; border-radius: 12px; background: var(--background-secondary); }
+.ntsc-search-icon { color: var(--text-muted); display: flex; }
+.ntsc-search input { flex: 1 1 auto; border: none; background: transparent; box-shadow: none; font-size: 16px; min-height: 44px; padding: 0; }
+.ntsc-chat-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px; border: none; border-bottom: 1px solid var(--background-modifier-border); background: transparent; box-shadow: none; text-align: left; border-radius: 0; color: var(--text-normal); }
+.ntsc-avatar { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; background: transparent; box-shadow: none; }
+.ntsc-chat-mid { flex: 1 1 auto; min-width: 0; }
+.ntsc-chat-top { display: flex; align-items: center; gap: 6px; }
+.ntsc-chat-name { font-weight: var(--font-semibold); flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntsc-chat-pin { color: var(--text-muted); display: flex; }
+.ntsc-chat-pin svg { width: 14px; height: 14px; }
+.ntsc-chat-time { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.ntsc-chat-preview { color: var(--text-muted); font-size: var(--font-ui-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntsc-section-title { padding: 14px 14px 4px; color: var(--text-muted); font-size: var(--font-ui-smaller); text-transform: uppercase; letter-spacing: 0.04em; }
+.ntsc-hit { display: block; width: 100%; text-align: left; padding: 8px 14px; border: none; border-bottom: 1px solid var(--background-modifier-border); background: transparent; box-shadow: none; border-radius: 0; color: var(--text-normal); min-height: 44px; }
+.ntsc-hit-top { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.ntsc-hit-body { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* modals */
+.ntsc-modal input, .ntsc-edit-area { font-size: 16px; }
+.ntsc-edit-area { width: 100%; min-height: 140px; }
+.ntsc-emoji-input { width: 70px; text-align: center; }
+.ntsc-swatches { display: flex; gap: 8px; }
+.ntsc-swatch { width: 44px; height: 44px; border-radius: 50%; background: var(--ntsc-swatch) !important; border: 2px solid transparent; box-shadow: none; padding: 0; }
+.ntsc-swatch.is-selected { border-color: var(--text-normal); box-shadow: 0 0 0 2px var(--background-primary) inset; }
+
+/* Desktop status bar floats over the bottom-right corner; keep Send clear of it. */
+body:not(.is-mobile) .ntsc-composer { padding-bottom: 30px; }
+.ntsc-content pre { max-width: 100%; }
+
+/* 0.1.1: keyboard clearance, header actions and message gestures */
+.ntsc-scroll > * { flex-shrink: 0; }
+.ntsc-row { flex: 0 0 auto; justify-content: flex-end; margin-inline-start: 0; margin-inline-end: 0; padding-inline: 0; }
+.ntsc-bubble {
+  box-sizing: border-box;
+  max-width: 85%;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.ntsc-bubble *, .ntsc-bubble a, .ntsc-bubble img {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.ntsc-bubble img, .ntsc-bubble a { -webkit-user-drag: none; }
+.ntsc-bubble.is-pressing { transform: scale(0.97); transform-origin: right center; filter: brightness(0.88); }
+.ntsc-bubble:focus { outline: none; }
+.ntsc-bubble:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .ntsc-bubble { transition: none; }
+  .ntsc-bubble.is-pressing { transform: none; }
+}
+.ntsc-empty { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
+.ntsc-composer { box-sizing: border-box; }
+.ntsc-composer-row > .ntsc-input { flex: 1 1 0; min-width: 0; width: 0; }
+.ntsc-reply-bar { padding-right: 6px; }
+
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-scroll,
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-pinned-list {
+  padding-left: calc(10px + var(--ntsc-safe-left, 0px));
+  padding-right: calc(10px + var(--ntsc-safe-right, 0px));
+}
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] {
+  --ntsc-safe-left: var(--safe-area-inset-left, 0px);
+  --ntsc-safe-right: var(--safe-area-inset-right, 0px);
+}
+body.is-mobile.has-leading-rail .workspace-leaf-content[data-type="note-to-self-chat-view"] { --ntsc-safe-left: 0px; }
+body.is-mobile .mod-beside-rail .workspace-leaf-content[data-type="note-to-self-chat-view"] { --ntsc-safe-right: 0px; }
+
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] > .view-header {
+  box-sizing: border-box;
+  overflow: visible;
+}
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions,
+body.is-mobile .workspace-leaf-content[data-type="markdown"] .view-header .view-actions:has(.ntsc-md-action) {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  overflow: visible;
+}
+body.is-mobile:not(.has-native-chrome) .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions,
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-container {
+  min-width: 0;
+}
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions :is(button, .clickable-icon),
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions :is(button, .clickable-icon):nth-last-child(2) {
+  box-sizing: border-box;
+  position: relative;
+  inset: auto;
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none;
+}
+
+/* Keep the chat's own name readable; shorten the folder breadcrumb first. */
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-container {
+  overflow: hidden;
+  min-width: 0;
+}
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent {
+  flex: 0 1000 auto !important;
+  min-width: 0;
+  overflow: hidden;
+}
+body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Keep composer icons full size when the theme adds padding to buttons in wide layouts. */
+body.is-mobile .ntsc-root .ntsc-composer button.ntsc-icon-btn {
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 !important;
+  margin: 0;
+}
+body.is-mobile .ntsc-root .ntsc-composer button.ntsc-icon-btn svg {
+  flex: 0 0 22px;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+}
+/* The chat leaf already reserves the side rail; don't reserve it twice in its inner header. */
+body.has-trailing-rail .mod-root .workspace-tabs.mod-beside-rail .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header {
+  padding-right: var(--size-4-3);
+}
+
+/* Responsive layout based on the width and height of each pane. */
+.ntsc-safe-probe {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  top: 0; left: 0;
+  width: 0 !important; height: 0 !important;
+  box-sizing: content-box !important;
+  overflow: hidden;
+  padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px))
+           max(var(--safe-area-inset-right, 0px), env(safe-area-inset-right, 0px))
+           max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px))
+           max(var(--safe-area-inset-left, 0px), env(safe-area-inset-left, 0px));
+}
+.ntsc-root { container-type: inline-size; container-name: ntsc-chat; min-height: 0; min-width: 0; }
+body.obsidian-app .ntsc-view .ntsc-root .ntsc-scroll {
+  box-sizing: border-box;
+  min-height: 0;
+  padding-left: var(--ntsc-content-left, 10px);
+  padding-right: var(--ntsc-content-right, 10px);
+}
+body.obsidian-app .ntsc-view .ntsc-root .ntsc-pinned {
+  box-sizing: border-box;
+  padding-left: max(0px, calc(var(--ntsc-content-left, 10px) - 10px));
+  padding-right: max(0px, calc(var(--ntsc-content-right, 10px) - 10px));
+}
+body.obsidian-app .ntsc-view .ntsc-root .ntsc-pinned-list { padding-left: 0; padding-right: 0; }
+body .ntsc-root button.ntsc-pinned-item { min-height: 44px; max-width: min(240px, 85%); }
+.ntsc-root .ntsc-row, .ntsc-root .ntsc-day, .ntsc-root .ntsc-raw {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.ntsc-root .ntsc-bubble { max-width: min(85%, 540px); }
+.ntsc-content { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ntsc-content table { display: block; max-width: 100%; overflow-x: auto; }
+.ntsc-content img { max-width: 100%; height: auto; }
+.ntsc-reply-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@container ntsc-chat (max-width: 399px) {
+  .ntsc-root .ntsc-bubble { max-width: 92%; padding-left: 10px; padding-right: 10px; }
+  .ntsc-root .ntsc-composer-row { gap: 4px; }
+  .ntsc-root .ntsc-reply-bar { padding-left: 0; padding-right: 0; }
+}
+@container ntsc-chat (min-width: 640px) {
+  .ntsc-root .ntsc-bubble { max-width: min(72%, 540px); }
+  .ntsc-root .ntsc-content img { max-height: 420px; object-fit: contain; }
+}
+.ntsc-root.is-short .ntsc-scroll { padding-top: 4px; padding-bottom: 4px; }
+.ntsc-root.is-short .ntsc-pinned-head { display: none; }
+.ntsc-root.is-short .ntsc-composer { padding-top: 4px; }
+.ntsc-root.is-short .ntsc-reply-bar { padding-top: 0; padding-bottom: 2px; }
+.ntsc-root.is-short .ntsc-empty { padding: 8px; }
+.ntsc-root.is-short .ntsc-input { max-height: 88px; }
+
+.workspace-leaf-content[data-type="note-to-self-chat-view"] { container-type: inline-size; container-name: ntsc-pane; }
+@container ntsc-pane (max-width: 519px) {
+  body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions { gap: 0; }
+  body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent { display: none; }
+}
+@container ntsc-pane (max-width: 319px) {
+  body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] > .view-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+  }
+  body.is-mobile .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-actions {
+    margin-inline-start: auto;
+  }
+}
+
+/* Chat list */
+body .ntsc-list-view.ntsc-list-positioned {
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  container-type: inline-size;
+  container-name: ntsc-list;
+  padding-left: var(--ntsc-list-left, 0px) !important;
+  padding-right: var(--ntsc-list-right, 0px) !important;
+  padding-bottom: var(--ntsc-list-bottom, 12px) !important;
+}
+.ntsc-list-view .ntsc-list-head { gap: 8px; flex-wrap: wrap; }
+.ntsc-list-view :is(button.ntsc-chat-row, button.ntsc-hit, button.ntsc-new-btn) {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 44px;
+  margin-block: 0;
+}
+.ntsc-list-view button.ntsc-new-btn { flex: 0 0 auto; white-space: nowrap; justify-content: center; }
+.ntsc-list-view .ntsc-search { box-sizing: border-box; }
+.ntsc-list-view .ntsc-search input { min-width: 0; box-shadow: none; }
+.ntsc-chat-row, .ntsc-hit { max-width: 100%; }
+.ntsc-chat-time, .ntsc-hit-time { flex: 0 0 auto; white-space: nowrap; }
+.ntsc-hit-top { gap: 8px; }
+.ntsc-hit-top > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container ntsc-list (max-width: 399px) {
+  .ntsc-list-view .ntsc-list-head { padding-left: 10px; padding-right: 10px; }
+  .ntsc-list-view .ntsc-search { margin-left: 10px; margin-right: 10px; }
+  .ntsc-list-view button.ntsc-chat-row { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .ntsc-list-view .ntsc-chat-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+}
+
+/* Dialogs */
+.modal:has(.ntsc-modal), .modal.ntsc-move-modal {
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)) - 16px));
+  max-width: calc(100vw - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)) - 16px);
+  max-height: calc(100dvh - var(--keyboard-height, 0px) - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+body.is-mobile .modal:has(.ntsc-modal) { padding-left: 0; padding-right: 0; }
+body.is-mobile .modal-container:has(.ntsc-modal) {
+  box-sizing: border-box;
+  padding-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  padding-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  padding-top: max(8px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: max(8px, var(--keyboard-height, 0px), var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.ntsc-modal { box-sizing: border-box; min-width: 0; container-type: inline-size; container-name: ntsc-dialog; overflow-wrap: anywhere; }
+.ntsc-modal .setting-item { flex-wrap: wrap; gap: 8px; min-width: 0; }
+.ntsc-modal .setting-item-info { min-width: 0; flex: 1 1 100px; }
+.ntsc-modal .setting-item-control { flex: 1 1 140px; min-width: 0; justify-content: flex-end; }
+.ntsc-modal input:not([type=checkbox]) { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ntsc-modal .ntsc-emoji-input { width: 70px; flex: 0 1 70px; }
+.ntsc-modal .ntsc-swatches { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; }
+.ntsc-modal button { box-sizing: border-box; min-height: 44px; min-width: 44px; }
+.ntsc-modal button.ntsc-swatch { flex: 0 0 44px; width: 44px; height: 44px; margin: 0; padding: 0; }
+.ntsc-modal .ntsc-edit-area { box-sizing: border-box; width: 100%; min-height: 88px; max-height: 40dvh; resize: vertical; }
+.ntsc-modal > h3:first-child { padding-right: 36px; }
+.ntsc-move-modal { margin-inline: auto; }
+body.is-mobile .ntsc-move-modal {
+  box-sizing: border-box;
+  margin-left: max(8px, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+  margin-right: max(8px, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)));
+  height: auto;
+  top: max(12px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)), 12%);
+  padding-bottom: 8px;
+}
+.ntsc-move-modal .suggestion-item { box-sizing: border-box; min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; white-space: normal; }
+.ntsc-move-modal .suggestion-container { overflow-y: auto; }
+@container ntsc-dialog (max-width: 399px) {
+  .ntsc-modal .setting-item-info { flex-basis: 48px; }
+  .ntsc-modal .setting-item-control { flex-basis: 120px; }
+  .ntsc-modal .ntsc-swatches { justify-content: flex-start; }
+  .ntsc-modal .setting-item:has(.ntsc-swatches) .setting-item-control { flex-basis: 100%; }
+}
+
+/* Dashboard only */
+.nts-dashboard.nts-dashboard,
+.nts-dashboard.nts-dashboard .markdown-preview-sizer {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body .markdown-preview-view.nts-dashboard :is(.bases-embed),
+body .cm-editor .nts-dashboard :is(.bases-embed),
+body .workspace-leaf-content:has(.markdown-source-view.nts-dashboard) .cm-editor .bases-embed,
+body .markdown-source-view.nts-dashboard .bases-embed,
+body .cm-editor.nts-dashboard .bases-embed {
+  box-sizing: border-box;
+  width: min(100%, 900px) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  transform: none !important;
+  overflow-wrap: anywhere;
+}
+.nts-dashboard .bases-embed,
+.workspace-leaf-content .nts-dashboard .bases-embed,
+.markdown-preview-view.nts-dashboard .bases-embed {
+  container-type: inline-size;
+  container-name: nts-dashboard;
+}
+.nts-dashboard .bases-list-item,
+.nts-dashboard .bases-list-row,
+.markdown-preview-view.nts-dashboard [class*="bases-list"] {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@container nts-dashboard (max-width: 399px) {
+  .bases-toolbar { flex-wrap: wrap; gap: 4px; }
+}
+
+/* In very short keyboard layouts, give the messages the pinned strip's space.
+   Pinned messages themselves remain marked in the conversation. */
+body.obsidian-app .ntsc-view .ntsc-root.is-short.is-keyboard-open .ntsc-pinned.has-pinned { display: none; }
+
+/* Keep dialog fields compact and scroll only the dialog content. */
+.modal:has(.ntsc-modal) .modal-content.ntsc-modal {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.modal:has(.ntsc-modal) {
+  max-height: 100%;
+  flex-shrink: 0;
+}
+.modal:has(.ntsc-modal) > .modal-header { flex-shrink: 0; }
+body.is-mobile .modal-container:has(.ntsc-move-modal) {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(8px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))
+           max(8px, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)))
+           max(8px, var(--keyboard-height, 0px), var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))
+           max(8px, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+}
+body.is-mobile .modal.ntsc-move-modal {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0 auto;
+  height: auto;
+  max-height: 100%;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+}
+.ntsc-move-modal .suggestion-container {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+.ntsc-list-view .ntsc-list-head h2 { margin: 0; }
+
+body .ntsc-modal .setting-item {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  padding-block: 8px;
+}
+body .ntsc-modal .setting-item-info { flex: 1 1 70px; min-height: 0; }
+body .ntsc-modal .setting-item-control { flex: 1 1 120px; min-height: 0; height: auto; }
+body .ntsc-modal .setting-item:has(.setting-item-info:not(:empty)) .setting-item-control > input:not(.ntsc-emoji-input) { width: 100%; }
+body .ntsc-modal input { min-height: 44px; }
+.modal:has(.ntsc-modal) { height: auto; }
+.modal:has(.ntsc-modal) .modal-content.ntsc-modal { flex: 0 1 auto; }
+
+body.is-mobile .modal-container:has(.ntsc-move-modal) .ntsc-move-modal {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 auto !important;
+  height: auto !important;
+  max-height: 100% !important;
+  transform: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+body .modal .modal-content.ntsc-modal > .setting-item.setting-item {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+}
+body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-info {
+  flex: 0 1 auto !important;
+  width: auto;
+  min-width: 48px;
+  height: auto !important;
+}
+body .modal .modal-content.ntsc-modal > .setting-item > .setting-item-control {
+  flex: 1 1 120px !important;
+  width: auto;
+  height: auto !important;
+  padding: 0;
+  margin: 0;
+}
+body .modal .modal-content.ntsc-modal > .setting-item:last-child > .setting-item-info:empty {
+  display: none;
+}
+body .modal .modal-content.ntsc-modal > .setting-item:last-child > .setting-item-control {
+  gap: 8px;
+  justify-content: flex-end;
+}
+body .modal .modal-content.ntsc-modal > .setting-item input:not([type=checkbox]) {
+  width: 100%;
+  max-width: 100%;
+}
+body .modal .modal-content.ntsc-modal > .setting-item input.ntsc-emoji-input {
+  width: 70px;
+}
+body .modal:has(.ntsc-modal) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+@container ntsc-dialog (max-width: 399px) {
+  body .modal .modal-content.ntsc-modal > .setting-item:has(.ntsc-swatches) > .setting-item-control {
+    flex: 1 1 100% !important;
+  }
+}
+
+body.is-mobile .modal-container:has(.ntsc-move-modal) .ntsc-move-modal {
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 !important;
+  align-self: center;
+}
+@container ntsc-dialog (max-width: 399px) {
+  body .modal .modal-content.ntsc-modal .setting-item:has(.ntsc-emoji-input) > .setting-item-control {
+    justify-content: flex-start;
+    padding-left: 8px;
+  }
+}
+
+/* 0.1.2: one continuous background behind the composer and Obsidian's floating navigation. */
+body.obsidian-app .ntsc-view .ntsc-root .ntsc-composer {
+  background: var(--background-primary);
+  border-top-color: transparent;
+  box-shadow: none;
+}
+body.is-mobile .ntsc-list-view.ntsc-list-positioned {
+  scroll-padding-bottom: var(--ntsc-list-bottom, 12px);
+}
+
+
+/* 0.2.0: chat pictures and custom colors */
+.ntsc-color-probe { position: absolute !important; visibility: hidden !important; pointer-events: none !important; width: 0; height: 0; overflow: hidden; }
+.ntsc-avatar { overflow: hidden; box-sizing: border-box; position: relative; flex-shrink: 0; }
+.ntsc-avatar-emoji, .ntsc-avatar-icon { display: flex; align-items: center; justify-content: center; line-height: 1; max-width: 100%; overflow: hidden; }
+.ntsc-avatar-icon svg { width: 55%; height: 55%; }
+.ntsc-avatar .ntsc-avatar-icon { width: 100%; height: 100%; color: var(--text-normal); }
+.ntsc-avatar img.ntsc-avatar-image { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 50%; }
+.ntsc-avatar-small { width: 28px; height: 28px; font-size: 15px; display: inline-flex; vertical-align: middle; }
+.ntsc-move-item, .ntsc-hit-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ntsc-move-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntsc-hit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-header-avatar {
+  position: static; display: inline-flex; flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px;
+  font-size: 15px; margin-inline-end: 8px; align-self: center;
+}
+.view-header .view-header-title-container:has(.ntsc-header-avatar) { container: ntsc-header / inline-size; }
+@container ntsc-header (max-width: 95px) {
+  .ntsc-header-avatar { display: none !important; }
+}
+.ntsc-root button.ntsc-send { color: var(--ntsc-send-text, #ffffff); }
+
+/* Fixed dialog title and actions, scrolling middle. */
+body .modal-container.ntsc-dialog-container.ntsc-dialog-managed {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  padding: var(--ntsc-dialog-top, 8px) var(--ntsc-dialog-right, 8px) var(--ntsc-dialog-bottom, 8px) var(--ntsc-dialog-left, 8px) !important;
+  margin: 0 !important;
+}
+body .modal-container.ntsc-dialog-container .modal.ntsc-dialog {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  width: min(560px, 100%) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  transform: none;
+  align-self: center !important;
+}
+body:not(.is-mobile) .modal-container.ntsc-dialog-container .modal.ntsc-dialog {
+  width: min(560px, calc(100vw - 32px)) !important;
+  max-height: min(85vh, 760px) !important;
+}
+body .modal.ntsc-dialog > .modal-bg { pointer-events: none; }
+body .modal.ntsc-dialog .modal-content.ntsc-dialog-content {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+body .modal.ntsc-dialog .ntsc-dialog-title {
+  flex: 0 0 auto !important;
+  margin: 0 32px 10px 0 !important;
+  padding: 0 !important;
+  font-size: var(--font-ui-large, 18px);
+  line-height: 1.3;
+}
+body .modal.ntsc-dialog .modal-close-button {
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  inset-inline-end: 6px !important;
+}
+body .modal.ntsc-dialog .ntsc-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 3px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+body .modal.ntsc-dialog .ntsc-dialog-footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--modal-background, var(--background-primary));
+}
+body .modal.ntsc-dialog button {
+  box-sizing: border-box;
+}
+body.is-mobile .modal.ntsc-dialog .ntsc-dialog-footer button {
+  min-height: 44px;
+  flex: 1 1 0;
+  margin: 0;
+  padding: 6px 12px;
+  height: auto;
+}
+.ntsc-dialog-body p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ntsc-dialog textarea.ntsc-edit-area { width: 100%; min-height: 120px; box-sizing: border-box; resize: vertical; font-size: 16px; }
+.ntsc-modal .ntsc-dialog-body [hidden], .ntsc-modal .ntsc-dialog-body .ntsc-panel:not(.is-active-unused)[hidden] { display: none !important; }
+
+body .modal.ntsc-move-modal.ntsc-dialog { padding-top: 8px !important; }
+body .modal.ntsc-move-modal.ntsc-dialog .prompt,
+body .modal.ntsc-move-modal.ntsc-dialog .suggestion-container {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  flex: 1 1 auto;
+}
+body .modal.ntsc-move-modal.ntsc-dialog .prompt-input { flex: 0 0 auto; margin: 0 0 8px !important; width: 100% !important; box-sizing: border-box; }
+body .modal.ntsc-move-modal.ntsc-dialog .suggestion-item { padding: 8px 6px; }
+
+.ntsc-editor-preview {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  margin-bottom: 14px;
+}
+.ntsc-editor-preview-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.ntsc-editor-preview-name { font-weight: var(--font-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntsc-preview-bubble { width: fit-content; margin-left: auto; max-width: 90%; }
+.ntsc-field { margin: 0 0 16px; min-width: 0; }
+.ntsc-field-label { display: block; font-weight: var(--font-semibold); margin-bottom: 6px; }
+.ntsc-editor-modal input:not([type=color]):not([type=file]),
+.ntsc-editor-modal input[type=search] { box-sizing: border-box; width: 100%; max-width: 100%; font-size: 16px; min-height: 40px; }
+.ntsc-name-input, .ntsc-emoji-input { margin-top: 6px; }
+.ntsc-editor-modal input.ntsc-emoji-input { width: 100%; }
+.ntsc-tabs { display: flex; gap: 4px; padding: 4px; background: var(--background-secondary); border-radius: 10px; margin-bottom: 10px; }
+body .modal.ntsc-editor-modal .ntsc-tabs button {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; margin: 0; padding: 4px 6px !important; box-shadow: none;
+  background: transparent; border: 0;
+}
+body .modal.ntsc-editor-modal .ntsc-tabs button.is-selected {
+  background: var(--background-primary); color: var(--text-normal);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+}
+.ntsc-button-icon { display: inline-flex; align-items: center; }
+.ntsc-button-icon svg { width: 18px; height: 18px; }
+.ntsc-icon-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px;
+  max-height: 196px; overflow-y: auto; overscroll-behavior: contain; padding: 4px;
+  border: 1px solid var(--background-modifier-border); border-radius: 10px;
+}
+body .modal.ntsc-editor-modal button.ntsc-icon-option {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 44px; min-width: 0; margin: 0; padding: 0 !important;
+  background: transparent; box-shadow: none; border-radius: 8px;
+}
+.ntsc-icon-option svg { width: 22px; height: 22px; }
+body .modal.ntsc-editor-modal button.ntsc-icon-option.is-selected {
+  background: var(--background-modifier-active-hover); box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+.ntsc-hint { color: var(--text-muted); font-size: var(--font-ui-small); margin: 6px 0; overflow-wrap: anywhere; }
+body .modal.ntsc-editor-modal .ntsc-more-icons { margin-top: 6px; width: 100%; }
+.ntsc-image-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ntsc-image-actions button { flex: 1 1 110px; min-height: 40px; }
+.ntsc-editor-modal .ntsc-file-input { display: none !important; }
+.ntsc-library { margin-top: 8px; }
+.ntsc-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; margin: 8px 0; max-height: 220px; overflow-y: auto; }
+body .modal.ntsc-editor-modal .ntsc-library-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; height: auto; min-width: 0;
+  padding: 4px !important; margin: 0; overflow: hidden;
+}
+.ntsc-library-item img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.ntsc-library-item span { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ntsc-sublabel { font-size: var(--font-ui-small); color: var(--text-muted); margin: 8px 0 6px; }
+.ntsc-editor-swatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
+.ntsc-custom-color { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.ntsc-color-wheel { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.ntsc-color-wheel input[type=color] { width: 44px; height: 44px; min-width: 44px; padding: 2px; border-radius: 50%; cursor: pointer; box-sizing: border-box; }
+.ntsc-wheel-label { flex: 0 0 auto; }
+.ntsc-editor-modal input.ntsc-hex-input { flex: 1 1 130px; width: 130px; font-family: var(--font-monospace); }
+.ntsc-editor-modal input.ntsc-hex-input.is-invalid { border-color: var(--text-error); box-shadow: 0 0 0 1px var(--text-error); }
+.ntsc-error { color: var(--text-error); font-size: var(--font-ui-small); margin-top: 5px; }
+
+body .modal.ntsc-dialog.ntsc-dialog-short { padding: 6px 10px !important; }
+body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-title { margin-bottom: 4px !important; font-size: 16px; }
+body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-body { padding-bottom: 3px; }
+body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-footer { padding-top: 5px; }
+body .modal.ntsc-dialog.ntsc-dialog-short .ntsc-dialog-footer button { min-height: 36px; padding: 3px 10px; }
+.ntsc-dialog-short .ntsc-editor-preview { padding: 6px 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.ntsc-dialog-short .ntsc-editor-preview-top { margin: 0; flex: 1; min-width: 0; }
+.ntsc-dialog-short .ntsc-editor-avatar { width: 30px; height: 30px; font-size: 16px; }
+.ntsc-dialog-short .ntsc-preview-bubble { padding: 4px 10px; font-size: 13px; }
+.ntsc-dialog-short textarea.ntsc-edit-area { min-height: 64px; }
+
+/* 0.2.0: one transform animation for the composer and messages. */
+.ntsc-messages { display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; }
+.ntsc-messages > * { flex-shrink: 0; }
+.ntsc-root .ntsc-composer { transition: none; }
+.ntsc-root.ntsc-keyboard-motion .ntsc-composer { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .ntsc-root .ntsc-composer, .ntsc-root .ntsc-messages { animation: none; transition: none; }
+}
+
+/* Chat list button belongs to the chat itself and stays in line with its header. */
+body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button {
+  position: absolute;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 50%;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  box-shadow: none;
+  cursor: pointer;
+}
+body .workspace-leaf-content.ntsc-has-list-button > button.ntsc-chat-list-button svg {
+  width: 22px;
+  height: 22px;
+}
+body .workspace-leaf-content.ntsc-has-list-button .view-header .view-header-title-container {
+  min-width: 0;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-list"] .view-actions :is(.ntsc-chat-only-action, .ntsc-md-action) {
+  display: none !important;
+}
+
+/* Avoid an empty native title row above our fixed dialog title. */
+body .modal.ntsc-dialog:has(.ntsc-dialog-title) > .modal-header:not(:has(.modal-title:not(:empty))) {
+  display: none !important;
+}
+body .modal.ntsc-dialog:has(.ntsc-dialog-title) > .modal-header-button {
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  inset-inline: auto 6px !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  z-index: 3;
+}
+body .modal.ntsc-dialog .ntsc-dialog-title {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  margin-right: 40px !important;
+}
+
+body.obsidian-app .ntsc-view .ntsc-root { box-sizing: border-box; }
+
+body .modal-container.ntsc-dialog-container .ntsc-move-modal.ntsc-dialog {
+  background: var(--background-primary) !important;
+}
+
+/* 0.2.1: themes and snippets repaint buttons, so keep Send in the chat color with its matching readable arrow. */
+.ntsc-root .ntsc-composer button.ntsc-send,
+.ntsc-root .ntsc-composer button.ntsc-send:hover,
+.ntsc-root .ntsc-composer button.ntsc-send:active {
+  background: var(--ntsc-color) !important;
+  color: var(--ntsc-send-text, #ffffff) !important;
+}
+
+
+/* 0.2.2: the chat picture and name open Edit chat. Folder breadcrumbs remain Obsidian's. */
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 44px;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-semibold, 600);
+  line-height: normal;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button * {
+  pointer-events: none;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button .ntsc-header-avatar {
+  margin-inline-end: 0;
+}
+.ntsc-profile-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active:hover {
+  background: var(--background-modifier-hover) !important;
+  opacity: 0.8;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-profile-header > .view-header-title {
+  display: none !important;
+}
+@media (hover: hover) {
+  body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:hover {
+    background: var(--background-modifier-hover) !important;
+  }
+}
+.ntsc-chat-row {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-avatar-button {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 0 !important;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-name-button {
+  padding: 0 2px !important;
+  flex: 0 1 auto;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-profile-header {
+  gap: 2px;
+}
+
+/* Avatars are only the emoji, icon, or round picture. */
+body .ntsc-avatar,
+body .workspace-leaf-content .view-header .ntsc-avatar.ntsc-header-avatar {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 0;
+  color: var(--text-normal) !important;
+  padding: 0;
+}
+body .ntsc-avatar::before,
+body .ntsc-avatar::after { content: none !important; display: none !important; }
+
+body .ntsc-avatar .ntsc-avatar-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  text-align: center;
+  font-size: 36px;
+  overflow: visible;
+}
+body .ntsc-avatar .ntsc-avatar-icon {
+  width: 100%;
+  height: 100%;
+  color: var(--text-normal) !important;
+}
+body .ntsc-avatar .ntsc-avatar-icon svg {
+  width: 70%;
+  height: 70%;
+  color: var(--text-normal) !important;
+}
+body .ntsc-avatar img.ntsc-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0;
+  box-shadow: none;
+}
+body .ntsc-avatar.ntsc-avatar-small .ntsc-avatar-emoji,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-avatar.ntsc-header-avatar .ntsc-avatar-emoji {
+  font-size: 26px;
+}
+body .modal .ntsc-dialog-short .ntsc-editor-avatar .ntsc-avatar-emoji { font-size: 26px; }
+
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button .ntsc-header-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  flex: 0 0 34px;
+  margin-inline-end: 0;
+  display: inline-flex;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button .ntsc-header-avatar .ntsc-avatar-emoji {
+  font-size: 29px;
+}
+
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed {
+  background: var(--background-modifier-hover) !important;
+  opacity: 0.8;
+}
+
+body .ntsc-root .ntsc-composer button.ntsc-send {
+  transition-property: opacity, transform;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button.is-pressed,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header button.ntsc-profile-button:active {
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent) !important;
+}
+
+body.is-mobile .workspace-leaf-content.ntsc-has-list-button > .view-header[data-ntsc-shift] {
+  transition-property: opacity, background-color;
+}
+
+/* 0.3.0: adjust and crop a chat picture. */
+body .modal.ntsc-editor-modal .ntsc-image-actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+body .modal-container.ntsc-dialog-container .modal.ntsc-dialog.ntsc-crop-modal {
+  width: min(600px, 100%) !important;
+}
+.ntsc-crop-stage {
+  position: relative;
+  width: 100%;
+  min-height: 116px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #202020;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+  isolation: isolate;
+}
+.ntsc-crop-stage:active { cursor: grabbing; }
+.ntsc-crop-stage:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.ntsc-crop-stage canvas.ntsc-crop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.ntsc-crop-mask {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.62);
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 0;
+  pointer-events: none;
+}
+.ntsc-crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
+  flex: 1 1 80px;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  touch-action: pan-x;
+}
+body .modal.ntsc-dialog.ntsc-crop-modal button {
+  min-width: 44px;
+  min-height: 44px !important;
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .modal-close-button,
+body .modal.ntsc-dialog.ntsc-crop-modal > .modal-header-button {
+  width: 44px !important;
+  height: 44px !important;
+}
+.ntsc-crop-hint { margin-top: 8px; }
+.ntsc-dialog-short.ntsc-crop-modal .ntsc-crop-hint { margin-top: 3px; }
+
+body .modal-container.ntsc-dialog-container.ntsc-under-crop {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  padding: 0;
+  accent-color: var(--interactive-accent);
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--background-modifier-border-hover, var(--text-muted));
+}
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--text-normal);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+}
+
+body .modal.ntsc-dialog.ntsc-crop-modal .ntsc-crop-zoom input.ntsc-crop-range {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  --slider-thumb-color: var(--text-normal);
+}
+
+/* 0.3.1: picture and name live in a bar owned by the chat view, not in Obsidian's header. */
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > .ntsc-profile-bar {
+  position: absolute;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > .ntsc-profile-bar > button.ntsc-profile-button {
+  pointer-events: auto;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-button {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-normal);
+  font: inherit;
+  font-weight: var(--font-semibold, 600);
+  line-height: normal;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 0 !important;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-name-button {
+  padding: 0 2px !important;
+  min-width: 44px;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-profile-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-header-avatar {
+  display: inline-flex !important;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+}
+/* Obsidian's own title and breadcrumbs would duplicate the name we draw ourselves. */
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .view-header-title-parent {
+  display: none !important;
+}
+
+/* 0.3.2: default color follows the vault's own accent setting. */
+body .modal.ntsc-editor-modal button.ntsc-vault-accent {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px;
+  margin: 4px 0 12px; padding: 6px 12px; border-radius: 10px;
+  background: var(--background-secondary); color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border); box-shadow: none; text-align: start;
+}
+body .modal.ntsc-editor-modal button.ntsc-vault-accent.is-selected {
+  border-color: var(--text-normal); box-shadow: inset 0 0 0 1px var(--text-normal);
+}
+.ntsc-vault-accent-dot {
+  display: inline-block; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--nts-vault-accent, hsl(var(--accent-h, 254), var(--accent-s, 80%), var(--accent-l, 68%)));
+  box-shadow: inset 0 0 0 1px rgba(128,128,128,0.45);
+}
+.ntsc-vault-accent-check { margin-left: auto; display: none; align-items: center; }
+body .modal.ntsc-editor-modal button.ntsc-vault-accent.is-selected .ntsc-vault-accent-check { display: inline-flex; }
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content,
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, strong, em, del, span, pre, pre code, code, a, mark, table, th, td, div),
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta,
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta *,
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-reply-quote {
+  color: var(--ntsc-text) !important;
+}
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-meta,
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-reply-quote { opacity: 1; }
+body .ntsc-uses-vault-accent .ntsc-bubble .ntsc-content :is(mark, pre) { background: var(--ntsc-code-bg); }
+body .ntsc-uses-vault-accent .ntsc-bubble svg { color: var(--ntsc-text) !important; }
+body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg,
+body .ntsc-root.ntsc-uses-vault-accent .ntsc-composer button.ntsc-send svg * {
+  color: var(--ntsc-send-text) !important;
+}
+
+/* 0.3.3: note links in messages and link suggestions while typing. */
+body .ntsc-link-suggest {
+  position: fixed; z-index: 1000; box-sizing: border-box; overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  padding: 4px; border: 1px solid var(--background-modifier-border); border-radius: 12px;
+  background: var(--background-primary); color: var(--text-normal); box-shadow: var(--shadow-l);
+}
+body .ntsc-link-suggest[hidden] { display: none !important; }
+body .ntsc-link-suggest button.ntsc-link-option {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  width: 100%; min-height: 48px; height: auto; margin: 0; padding: 4px 10px; box-sizing: border-box;
+  border: 0; border-radius: 8px; background: transparent; color: var(--text-normal);
+  box-shadow: none; text-align: start; white-space: normal; touch-action: pan-y;
+}
+body .ntsc-link-suggest button.ntsc-link-option.is-selected { background: var(--background-modifier-hover); }
+body.is-mobile .ntsc-link-suggest button.ntsc-link-option.is-selected { background: transparent; }
+body .ntsc-link-suggest button.ntsc-link-option:active { background: var(--background-modifier-active-hover); }
+.ntsc-link-option-icon { display: inline-flex; flex: 0 0 20px; color: var(--text-muted); }
+.ntsc-link-option-icon svg { width: 20px; height: 20px; }
+.ntsc-link-option-text { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; }
+.ntsc-link-option-title, .ntsc-link-option-detail { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntsc-link-option-title { font-size: 15px; line-height: 20px; }
+.ntsc-link-option-detail { font-size: 12px; line-height: 17px; color: var(--text-muted); }
+.ntsc-link-empty { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; color: var(--text-muted); }
+
+body .ntsc-root :is(.ntsc-content, .ntsc-raw) a,
+body .ntsc-root .ntsc-content a.internal-link,
+body .ntsc-root .ntsc-content a.external-link {
+  color: var(--ntsc-text, var(--text-normal)) !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  -webkit-touch-callout: none;
+}
+body .ntsc-root .ntsc-raw a { color: var(--text-accent, var(--text-normal)) !important; }
+body .ntsc-root :is(.ntsc-content, .ntsc-raw) a.internal-link.is-unresolved {
+  text-decoration-style: dashed !important;
+  text-decoration-thickness: 1px;
+}
+body .ntsc-root .ntsc-content a.ntsc-embed-link { display: block; margin-bottom: 4px; font-weight: 600; }
+body .ntsc-root .ntsc-content .internal-embed { max-width: 100%; }
+
+/* 0.3.4: optional tagline centered beneath the profile picture and name. */
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline {
+  width: max-content;
+  position: absolute; z-index: 21; display: block; box-sizing: border-box;
+  height: 22px; min-height: 0; min-width: 0; margin: 0; padding: 2px 4px;
+  border: 0 !important; border-radius: 8px; background: transparent !important; box-shadow: none !important;
+  color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 400;
+  line-height: 18px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 1; visibility: visible; cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline > .ntsc-profile-tagline-text {
+  display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:active {
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent) !important;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] > button.ntsc-profile-tagline:focus-visible {
+  outline: 2px solid var(--interactive-accent); outline-offset: -2px;
+}
+.ntsc-tagline-input { margin-top: 6px; }
+
+/* 0.3.5: leave room for emoji glyphs, including the larger Apple Color Emoji font. */
+body .ntsc-avatar.is-emoji,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar button.ntsc-profile-avatar-button:has(> .ntsc-avatar.is-emoji) {
+  overflow: visible;
+}
+body .ntsc-avatar .ntsc-avatar-emoji {
+  font-size: 33px;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+body .ntsc-avatar.ntsc-avatar-small .ntsc-avatar-emoji {
+  font-size: 20px;
+}
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .ntsc-profile-bar .ntsc-avatar.ntsc-header-avatar .ntsc-avatar-emoji,
+body .workspace-leaf-content[data-type="note-to-self-chat-view"] .view-header .ntsc-avatar.ntsc-header-avatar .ntsc-avatar-emoji {
+  font-size: 24px;
+}
+body .modal.ntsc-dialog-short .ntsc-editor-avatar .ntsc-avatar-emoji,
+body .modal .ntsc-dialog-short .ntsc-editor-avatar .ntsc-avatar-emoji {
+  font-size: 21px;
+}
+body .ntsc-avatar.is-image img.ntsc-avatar-image {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 0.3.5: inset chat rows and message search results align with the search box. */
+body .ntsc-list-view {
+  --ntsc-list-inset: 14px;
+  --ntsc-list-radius: 12px;
+}
+body .ntsc-list-view .ntsc-list-head {
+  padding-top: 12px;
+  padding-bottom: 0;
+  padding-left: var(--ntsc-list-inset);
+  padding-right: var(--ntsc-list-inset);
+}
+body .ntsc-list-view .ntsc-search {
+  margin: 12px var(--ntsc-list-inset);
+  border-radius: var(--ntsc-list-radius);
+  flex: 0 0 auto;
+}
+body .ntsc-list-view .ntsc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0 var(--ntsc-list-inset);
+  padding: 0;
+  min-width: 0;
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-chat-row,
+body .ntsc-list-view .ntsc-list > button.ntsc-hit {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  height: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--ntsc-list-radius);
+  background: var(--background-secondary);
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+  white-space: normal;
+  line-height: 1.35;
+}
+@media (hover: hover) {
+  body .ntsc-list-view .ntsc-list > button.ntsc-chat-row:hover,
+  body .ntsc-list-view .ntsc-list > button.ntsc-hit:hover {
+    background: var(--background-secondary-alt);
+  }
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-chat-row:active,
+body .ntsc-list-view .ntsc-list > button.ntsc-hit:active {
+  background: var(--background-secondary-alt);
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-chat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-hit {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-hit > .ntsc-avatar {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+body .ntsc-list-view .ntsc-list > button.ntsc-hit > .ntsc-hit-top,
+body .ntsc-list-view .ntsc-list > button.ntsc-hit > .ntsc-hit-body {
+  grid-column: 2;
+  min-width: 0;
+}
+body .ntsc-list-view .ntsc-list > button > .ntsc-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  flex: 0 0 46px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body .ntsc-list-view .ntsc-list .ntsc-avatar .ntsc-avatar-emoji {
+  font-size: 33px;
+}
+body .ntsc-list-view .ntsc-list .ntsc-chat-name {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+body .ntsc-list-view .ntsc-list .ntsc-chat-preview,
+body .ntsc-list-view .ntsc-list .ntsc-hit-body {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body .ntsc-list-view .ntsc-list .ntsc-section-title {
+  padding: 8px 4px 0;
+}
+@container ntsc-list (max-width: 399px) {
+  body .ntsc-list-view .ntsc-list-head { padding-left: 10px; padding-right: 10px; }
+  body .ntsc-list-view .ntsc-search { margin-left: 10px; margin-right: 10px; }
+  body .ntsc-list-view .ntsc-list { margin-left: 10px; margin-right: 10px; }
+  body .ntsc-list-view .ntsc-list > button.ntsc-chat-row { gap: 10px; padding: 10px; }
+  body .ntsc-list-view .ntsc-list > button.ntsc-hit { column-gap: 10px; padding: 10px; }
+}
+
+body .ntsc-list-view .ntsc-list .ntsc-hit-title > span:last-child {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
